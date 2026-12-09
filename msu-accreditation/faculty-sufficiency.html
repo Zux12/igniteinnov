@@ -1,0 +1,271 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1.0">
+<title>MSU CLEAR – Faculty Sufficiency</title>
+<meta name="description" content="MSU CLEAR faculty sufficiency preparation demo with sample faculty records, qualification checks and illustrative accreditation workflows.">
+<link rel="stylesheet" href="css/platform.css">
+<style>
+.nav-item{text-decoration:none}
+.fs-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:15px;margin-bottom:20px}
+.fs-card{background:#fff;border:1px solid var(--border);border-radius:14px;padding:18px}
+.fs-card .v{font-size:28px;font-weight:800;color:var(--navy);margin:6px 0}
+.filterbar{display:grid;grid-template-columns:1.2fr .8fr .8fr auto;gap:10px;margin-bottom:16px}
+.input,.select{width:100%;border:1px solid var(--border);border-radius:8px;padding:10px;background:#fff;color:var(--text)}
+.btn{border:0;background:var(--navy);color:#fff;padding:9px 12px;border-radius:8px;cursor:pointer;font-size:12px}
+.btn.secondary{background:#fff;color:var(--navy);border:1px solid var(--border)}
+.btn.purple{background:var(--purple)}
+.issue{padding:12px;border:1px solid var(--border);border-radius:10px;margin-bottom:9px}
+.issue b{font-size:12px;color:var(--navy)}.issue p{font-size:10px;color:var(--muted);margin-top:4px}
+.rule-box{background:#fff5f5;border:1px solid #f2cbd0;border-left:5px solid var(--purple);border-radius:12px;padding:18px}
+.rule-box h3{color:var(--purple);font-size:15px;margin-bottom:8px}.rule-box p{font-size:12px;line-height:1.6;color:#4b5563}
+.discipline-list{display:flex;flex-direction:column;gap:10px}
+.discipline-row{display:grid;grid-template-columns:150px 1fr 45px;gap:10px;align-items:center;font-size:11px}
+.track{height:9px;background:#efefef;border-radius:10px;overflow:hidden}.fill{height:100%;background:linear-gradient(90deg,var(--purple),var(--purple2))}
+.modalback{position:fixed;inset:0;background:rgba(0,0,0,.45);display:none;align-items:center;justify-content:center;z-index:100;padding:20px}
+.modalback.show{display:flex}.modalbox{background:#fff;width:min(760px,92vw);padding:24px;border-radius:14px}.modalbox h3{color:var(--navy);margin-bottom:12px}
+.detail-grid{display:grid;grid-template-columns:1fr 1fr;gap:10px}.detail{padding:10px;background:#fafafa;border:1px solid var(--border);border-radius:8px}.detail small{display:block;color:var(--muted);margin-bottom:4px}
+@media(max-width:1100px){.fs-grid{grid-template-columns:repeat(2,1fr)}.filterbar,.detail-grid{grid-template-columns:1fr}}
+</style>
+</head>
+<body>
+<div class="app">
+<aside class="sidebar">
+<div class="brand"><h1>MSU CLEAR</h1><span>Centralised Learning, Evidence &amp; Accreditation Readiness</span></div>
+<div class="nav-title">Overview</div>
+<a class="nav-item" href="index.html"><span class="dot"></span> Executive Dashboard</a>
+<div class="nav-title">Accreditation</div>
+<a class="nav-item" href="faculty.html"><span class="dot"></span> Faculty & Academic</a>
+<a class="nav-item active" href="faculty-sufficiency.html"><span class="dot"></span> Faculty Sufficiency</a>
+<a class="nav-item" href="aol.html"><span class="dot"></span> AoL & Curriculum</a>
+<a class="nav-item" href="aacsb.html"><span class="dot"></span> AACSB Readiness</a>
+<a class="nav-item" href="evidence.html"><span class="dot"></span> Evidence Repository</a>
+<div class="nav-title">Intelligence</div>
+<a class="nav-item" href="research.html"><span class="dot"></span> Research & Impact</a>
+<a class="nav-item" href="reports.html"><span class="dot"></span> Reports</a>
+<a class="nav-item" href="ai-assistant.html"><span class="dot"></span> CLEAR AI</a>
+<div class="nav-title">System</div>
+<a class="nav-item" href="data-centre.html"><span class="dot"></span> Data Centre</a>
+<a class="nav-item" href="administration.html"><span class="dot"></span> Administration</a>
+</aside>
+
+<main class="main">
+<header class="topbar">
+<div><h2>MSU CLEAR Faculty Sufficiency</h2><p>Faculty Data · Qualification Readiness · Teaching Engagement · Accreditation Preparation</p></div>
+<div class="prototype-tag">MSU DEMO · SAMPLE DATA</div>
+</header>
+
+<div class="content">
+<section class="hero purple">
+<div><h1>Faculty Sufficiency & Qualification Readiness</h1>
+<p>This page uses the complete demonstration faculty dataset already loaded into CLEAR. It prepares and validates the underlying data required for faculty sufficiency and qualification analysis. Final Participating/Supporting and SA/PA/SP/IP classifications require MSU-approved rules.</p></div>
+<div class="hero-data"><strong id="heroCount">98 Faculty</strong><span>Sample faculty data</span></div>
+</section>
+
+<div class="fs-grid">
+<div class="fs-card"><div>Faculty Records</div><div class="v" id="total">0</div><span class="status">SAMPLE DATA</span></div>
+<div class="fs-card"><div>PhD Records</div><div class="v" id="phd">0</div><span class="status">QUALIFICATION</span></div>
+<div class="fs-card"><div>Master's Teaching (MT)</div><div class="v" id="mt">0</div><span class="status">TEACHING</span></div>
+<div class="fs-card"><div>Doctoral Teaching / Mentoring</div><div class="v" id="dt">0</div><span class="status">TEACHING</span></div>
+</div>
+
+<div class="grid2 equal">
+<div class="card">
+<div class="card-header"><div><h3>Faculty Data Readiness</h3><p>Quality checks calculated from the sample dataset</p></div><span class="pill">98 RECORDS</span></div>
+<div class="quality">
+<div class="quality-row"><span>Highest degree populated</span><strong id="degreeComplete"></strong></div>
+<div class="quality-row"><span>Valid numeric degree year</span><strong id="yearValid"></strong></div>
+<div class="quality-row"><span>Degree-year records requiring review</span><strong class="warning" id="yearReview"></strong></div>
+<div class="quality-row"><span>Discipline populated</span><strong id="disciplineComplete"></strong></div>
+<div class="quality-row"><span>Teaching time available</span><strong id="teachingComplete"></strong></div>
+</div>
+</div>
+
+<div class="rule-box">
+<h3>Classification Rule Status</h3>
+<p>CLEAR has the faculty data layer ready, but the prototype will not invent formal accreditation classifications. During discovery, MSU should confirm the approved rules and thresholds used for Participating / Supporting and SA / PA / SP / IP classification. Once confirmed, CLEAR can calculate these automatically from the governed faculty dataset.</p>
+<div class="note">This prevents the demo from presenting an illustrative classification as an actual AACSB determination.</div>
+</div>
+</div>
+
+<div class="grid2">
+<div class="card">
+<div class="card-header"><div><h3>Faculty Distribution by Discipline</h3><p>Calculated from the full sample dataset</p></div><span class="pill" id="disciplineCount"></span></div>
+<div class="discipline-list" id="disciplineList"></div>
+</div>
+<div class="card">
+<div class="card-header"><div><h3>Records Requiring Attention</h3><p>Data issues that may affect future rule-based classification</p></div></div>
+<div id="attentionList"></div>
+</div>
+</div>
+
+<div class="card">
+<div class="card-header"><div><h3>Faculty Sufficiency Preparation Register</h3><p>Search and inspect the complete 98-record sample dataset</p></div><span class="pill">FULL DATASET</span></div>
+<div class="filterbar">
+<input class="input" id="search" placeholder="Search faculty ID, discipline, designation...">
+<select class="select" id="disciplineFilter"><option value="">All Disciplines</option></select>
+<select class="select" id="reviewFilter"><option value="">All Records</option><option value="valid">Validated Degree Year</option><option value="review">Requires Degree-Year Review</option></select>
+<button class="btn secondary" id="clear">Clear</button>
+</div>
+<div class="table-wrap">
+<table>
+<thead><tr><th>Faculty ID</th><th>Designation</th><th>Discipline</th><th>Teaching Time</th><th>MT</th><th>DT</th><th>Highest Degree</th><th>Degree Year</th><th>Data Status</th><th>Action</th></tr></thead>
+<tbody id="body"></tbody>
+</table>
+</div>
+</div>
+</div>
+</main>
+</div>
+
+<div class="modalback" id="modal">
+<div class="modalbox">
+<h3 id="modalTitle">Faculty Detail</h3>
+<div class="detail-grid" id="detailGrid"></div>
+<div class="note" id="modalNote"></div>
+<p style="text-align:right;margin-top:15px"><button class="btn" id="close">Close</button></p>
+</div>
+</div>
+
+<script src="data/faculty-data.js"></script>
+<script>
+const DATA = Array.isArray(window.SURIA_FACULTY_DATA) ? window.SURIA_FACULTY_DATA : [];
+let maxDiscipline = 1;
+
+function byId(id){ return document.getElementById(id); }
+function isValidYear(r){ return r.degreeYear !== null && r.degreeYear !== "" && Number.isFinite(Number(r.degreeYear)); }
+function value(v){ return v === null || v === undefined || v === "" ? "—" : String(v); }
+function mtYes(r){ return String(r.mastersTeaching || "").trim() === "MT"; }
+function dtYes(r){ return String(r.doctoralTeachingMentoring || "").trim() !== ""; }
+
+function renderSummary(){
+  const total = DATA.length;
+  const phd = DATA.filter(r => String(r.highestDegree || "").trim().toLowerCase() === "phd").length;
+  const mt = DATA.filter(mtYes).length;
+  const dt = DATA.filter(dtYes).length;
+  const validYear = DATA.filter(isValidYear).length;
+  const degreeComplete = DATA.filter(r => String(r.highestDegree || "").trim() !== "").length;
+  const disciplineComplete = DATA.filter(r => String(r.discipline || "").trim() !== "").length;
+  const teachingComplete = DATA.filter(r => Number.isFinite(Number(r.teachingTime))).length;
+
+  byId("heroCount").textContent = total + " Faculty";
+  byId("total").textContent = total;
+  byId("phd").textContent = phd;
+  byId("mt").textContent = mt;
+  byId("dt").textContent = dt;
+  byId("degreeComplete").textContent = degreeComplete + " / " + total;
+  byId("yearValid").textContent = validYear + " / " + total;
+  byId("yearReview").textContent = total - validYear;
+  byId("disciplineComplete").textContent = disciplineComplete + " / " + total;
+  byId("teachingComplete").textContent = teachingComplete + " / " + total;
+}
+
+function disciplineCounts(){
+  const map = {};
+  DATA.forEach(r => {
+    const d = String(r.discipline || "Unspecified").trim() || "Unspecified";
+    map[d] = (map[d] || 0) + 1;
+  });
+  return Object.entries(map).sort((a,b) => b[1]-a[1]);
+}
+
+function renderDisciplines(){
+  const list = disciplineCounts();
+  maxDiscipline = list.length ? list[0][1] : 1;
+  byId("disciplineCount").textContent = list.length + " DISCIPLINES";
+  byId("disciplineList").innerHTML = list.map(([name,count]) =>
+    '<div class="discipline-row"><div title="'+name+'">'+name+'</div><div class="track"><div class="fill" style="width:'+Math.round(count/maxDiscipline*100)+'%"></div></div><strong>'+count+'</strong></div>'
+  ).join("");
+
+  const filter = byId("disciplineFilter");
+  filter.innerHTML = '<option value="">All Disciplines</option>' +
+    list.map(([name]) => '<option value="'+name+'">'+name+'</option>').join("");
+}
+
+function renderAttention(){
+  const badYears = DATA.filter(r => !isValidYear(r));
+  byId("attentionList").innerHTML =
+    '<div class="issue"><b>'+badYears.length+' records require degree-year review</b><p>These records should be validated before any future classification logic depends on degree recency or qualification timing.</p></div>' +
+    '<div class="issue"><b>Formal sufficiency rules not yet configured</b><p>Participating / Supporting and SA / PA / SP / IP should remain unclassified until MSU confirms its approved methodology.</p></div>' +
+    '<div class="issue"><b>Source traceability available</b><p>Each record retains its reference ID, allowing CLEAR to trace the dashboard back to the sample source dataset.</p></div>';
+}
+
+function filtered(){
+  const q = byId("search").value.toLowerCase().trim();
+  const d = byId("disciplineFilter").value;
+  const rf = byId("reviewFilter").value;
+  return DATA.filter(r => {
+    const searchOK = !q || Object.values(r).some(v => String(v ?? "").toLowerCase().includes(q));
+    const disciplineOK = !d || String(r.discipline || "") === d;
+    const reviewOK = !rf || (rf === "valid" ? isValidYear(r) : !isValidYear(r));
+    return searchOK && disciplineOK && reviewOK;
+  });
+}
+
+function renderTable(){
+  const rows = filtered();
+  byId("body").innerHTML = rows.map((r,index) => {
+    const realIndex = DATA.indexOf(r);
+    const valid = isValidYear(r);
+    return '<tr>' +
+      '<td>'+String(r.dummyName).padStart(4,"0")+'</td>' +
+      '<td>'+value(r.designation)+'</td>' +
+      '<td>'+value(r.discipline)+'</td>' +
+      '<td>'+value(r.teachingTime)+'</td>' +
+      '<td>'+(mtYes(r) ? "MT" : "—")+'</td>' +
+      '<td>'+(dtYes(r) ? value(r.doctoralTeachingMentoring) : "—")+'</td>' +
+      '<td>'+value(r.highestDegree)+'</td>' +
+      '<td>'+(valid ? r.degreeYear : "Review")+'</td>' +
+      '<td><span class="badge '+(valid ? "good" : "review")+'">'+(valid ? "VALIDATED" : "REVIEW")+'</span></td>' +
+      '<td><button class="btn secondary view" data-index="'+realIndex+'">View</button></td>' +
+    '</tr>';
+  }).join("");
+
+  document.querySelectorAll(".view").forEach(btn => {
+    btn.addEventListener("click", () => openFaculty(Number(btn.dataset.index)));
+  });
+}
+
+function openFaculty(index){
+  const r = DATA[index];
+  if(!r) return;
+  const fields = [
+    ["Sample Faculty ID", String(r.dummyName).padStart(4,"0")],
+    ["Reference ID", value(r.referenceId)],
+    ["Gender", value(r.gender)],
+    ["Designation", value(r.designation)],
+    ["Rank", value(r.rank)],
+    ["Teaching Time", value(r.teachingTime)],
+    ["Master's Teaching", mtYes(r) ? "MT" : "—"],
+    ["Doctoral Teaching / Mentoring", dtYes(r) ? value(r.doctoralTeachingMentoring) : "—"],
+    ["Discipline", value(r.discipline)],
+    ["Sub-discipline", value(r.subDiscipline)],
+    ["Highest Degree", value(r.highestDegree)],
+    ["Degree Year", isValidYear(r) ? r.degreeYear : "Requires Review"]
+  ];
+  byId("modalTitle").textContent = "Faculty " + String(r.dummyName).padStart(4,"0");
+  byId("detailGrid").innerHTML = fields.map(f => '<div class="detail"><small>'+f[0]+'</small><div>'+f[1]+'</div></div>').join("");
+  byId("modalNote").textContent = "Accreditation classification is intentionally not assigned in this prototype until MSU confirms the approved faculty sufficiency and qualification rules.";
+  byId("modal").classList.add("show");
+}
+
+["search","disciplineFilter","reviewFilter"].forEach(id => {
+  byId(id).addEventListener(id === "search" ? "input" : "change", renderTable);
+});
+byId("clear").addEventListener("click", () => {
+  byId("search").value = "";
+  byId("disciplineFilter").value = "";
+  byId("reviewFilter").value = "";
+  renderTable();
+});
+byId("close").addEventListener("click", () => byId("modal").classList.remove("show"));
+byId("modal").addEventListener("click", e => { if(e.target === byId("modal")) byId("modal").classList.remove("show"); });
+
+renderSummary();
+renderDisciplines();
+renderAttention();
+renderTable();
+</script>
+</body>
+</html>
