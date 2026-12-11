@@ -1,0 +1,112 @@
+name: JALAN exact policy browser
+on:
+  pull_request:
+    branches: [main]
+    types: [opened, synchronize, reopened]
+    paths:
+      - 'jalan/policy.html'
+      - '.github/workflows/jalan-policy-browser.yml'
+permissions:
+  contents: read
+jobs:
+  policy-browser:
+    if: ${{ github.event.pull_request.head.repo.full_name == github.repository && github.event.pull_request.head.ref == 'dev/jalan-policy-optin-v2-sync-20261122' }}
+    runs-on: ubuntu-24.04
+    timeout-minutes: 12
+    steps:
+      - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
+        with:
+          ref: ${{ github.event.pull_request.head.sha }}
+          persist-credentials: false
+      - name: Install isolated browser test dependency
+        run: |
+          python3 -m pip install --disable-pip-version-check playwright==1.51.0
+          python3 -m playwright install --with-deps chromium
+      - name: Render exact bilingual policy offline
+        run: |
+          git rev-parse HEAD:jalan/policy.html
+          python3 - <<'PY'
+          import pathlib, threading
+          from functools import partial
+          from http.server import ThreadingHTTPServer, SimpleHTTPRequestHandler
+          from playwright.sync_api import sync_playwright
+
+          root = pathlib.Path("jalan").resolve()
+          server = ThreadingHTTPServer(("127.0.0.1", 0), partial(SimpleHTTPRequestHandler, directory=str(root)))
+          threading.Thread(target=server.serve_forever, daemon=True).start()
+          origin = f"http://127.0.0.1:{server.server_port}"
+          url = origin + "/policy.html"
+          def verify(page, lang, width):
+              assert page.locator("html").get_attribute("lang") == lang
+              assert page.locator("article.copy:visible").count() == 1
+              article = page.locator(f"article#{lang}")
+              assert article.is_visible()
+              assert page.locator(f"nav a[lang={lang}]").get_attribute("aria-current") == "page"
+              assert page.title() == ("Privacy & terms · JALAN" if lang == "en" else "Privasi & terma · JALAN")
+              details = article.locator("details")
+              assert details.get_attribute("open") is None
+              summary = details.locator("summary")
+              summary.focus()
+              summary.press("Enter")
+              assert details.get_attribute("open") is not None
+              assert details.locator(".terms").is_visible()
+              assert details.get_by_text("Class 1 vehicles only." if lang == "en" else "kenderaan Kelas 1 sahaja.", exact=False).is_visible()
+              checks = article.evaluate("""article => {
+                const bounds = el => el.getBoundingClientRect();
+                return {
+                  viewport: document.documentElement.clientWidth,
+                  scroll: document.documentElement.scrollWidth,
+                  topics: [...article.querySelectorAll('.topic')].map(t => {
+                    const ps = [...t.querySelectorAll(':scope > p')].map(bounds);
+                    return { widths: ps.map(r => r.width), lefts: ps.map(r => r.left),
+                      gaps: ps.slice(1).map((r,i) => r.top - ps[i].bottom),
+                      contained: ps.every(r => r.left >= bounds(t).left - 1 && r.right <= bounds(t).right + 1) };
+                  })
+                };
+              }""")
+              assert checks["scroll"] <= checks["viewport"] + 1, checks
+              assert len(checks["topics"]) >= 8, checks
+              for topic in checks["topics"]:
+                  assert topic["contained"] and min(topic["widths"]) >= 200, topic
+                  assert max(topic["lefts"]) - min(topic["lefts"]) <= 1, topic
+                  assert all(gap > 0 for gap in topic["gaps"]), topic
+              summary.click()
+              assert details.get_attribute("open") is None
+              print(f"PASS {width}px {lang}: {len(checks['topics'])} topics; terms open/close; no horizontal overflow")
+          try:
+              with sync_playwright() as p:
+                  browser = p.chromium.launch()
+                  print("Chromium", browser.version)
+                  for width in (390, 672, 1280):
+                      for initial in ("en", "ms"):
+                          context = browser.new_context(viewport={"width": width, "height": 844})
+                          blocked, errors = [], []
+                          def intercept(route):
+                              if route.request.url.startswith(origin + "/"):
+                                  route.continue_()
+                              else:
+                                  blocked.append(route.request.url.split("?")[0])
+                                  route.abort()
+                          context.route("**/*", intercept)
+                          page = context.new_page()
+                          page.on("pageerror", lambda error: errors.append(str(error)))
+                          page.goto(url + "?lang=" + initial)
+                          verify(page, initial, width)
+                          other = "ms" if initial == "en" else "en"
+                          page.locator(f"nav a[lang={other}]").click()
+                          verify(page, other, width)
+                          assert not blocked and not errors, (blocked, errors)
+                          context.close()
+                  context = browser.new_context()
+                  context.route("**/*", lambda route: route.continue_() if route.request.url.startswith(origin + "/") else route.abort())
+                  page = context.new_page()
+                  for suffix in ("", "?lang=unsupported"):
+                      page.goto(url + suffix)
+                      assert page.locator("html").get_attribute("lang") == "en"
+                      assert page.locator("article#en").is_visible()
+                  context.close()
+                  browser.close()
+                  print("PASS default/unsupported language; 12 full render checks; no provider requests")
+          finally:
+              server.shutdown()
+          PY
