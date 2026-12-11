@@ -1,6 +1,18 @@
 (function model(){
 'use strict';
 const KEY='msu-clear-demo-v1';
+const presenting = ClearLegacy.presenting;
+const walkthrough = Object.freeze({
+  instructions:'Summarise the case-analysis results, describe the intervention and attach the improvement plan with a reassessment date.',
+  summary:'MBA case analysis reached 78% against the 80% target. We will introduce a worked case and rubric-based feedback, then reassess Analytical Decision-Making on 15 March 2027.',
+  correction:'Please attach the improvement plan, including the action and reassessment date.',
+  verification:'The revised plan includes the intervention and the reassessment date.',
+  approval:'Accepted for the evidence file. Reassess Analytical Decision-Making on 15 March 2027.'
+});
+// The replay has its own clock. Its six events fall after all seeded activity.
+const replayEnd = presenting ? Date.now() : 0;
+let replayClock = replayEnd;
+const now = () => presenting ? replayClock : Date.now();
 const roles={registrar:'Registrar',focal:'Faculty Focal',lecturer:'Lecturer',approver:'Dean / QA Approver'};
 const faculties=[
   ['Business Management & Professional Studies','FBMP','Dr Farah Aziz','Dr Aina Rahman','Dr Kumar Lee','Dr Johan Tan','Prof Sara Lim'],
@@ -21,12 +33,12 @@ const time=ts=>new Date(ts).toLocaleString('en-GB',{timeZone:'Asia/Kuala_Lumpur'
 const actor=(role,e,t)=>({registrar:'Registrar',focal:faculties[e.faculty].focal,lecturer:t?.owner,approver:faculties[e.faculty].approver})[role];
 const names={unassigned:'Unassigned',assigned:'Assigned',submitted:'In review',returned:'Returned',verified:'Awaiting approval',approved:'Approved'};
 function log(t,role,e,action,note='',past=0){
-  t.history.unshift({role,actor:actor(role,e,t),action,note,ts:Date.now()-past,version:t.version});
+  t.history.unshift({role,actor:actor(role,e,t),action,note,ts:now()-past,version:t.version});
 }
 const task=(id,title,standard,due,description)=>({id,title,standard,due,description:description||'Provide a short summary for this review period and attach the supporting record for '+title.toLowerCase()+'.',status:'unassigned',version:0,owner:'',history:[],submissions:[],instructions:'',comment:'',draft:null});
 function exercise(id,faculty,framework,programme,due,by){
   const tasks=templates[framework].map(([title,std],i)=>task('t'+(i+1),title,std,due));
-  return {id,faculty,framework,programme,due,by,created:Date.now(),tasks};
+  return {id,faculty,framework,programme,due,by,created:now(),tasks};
 }
 function seedTask(t,e,status,i){
   const f=faculties[e.faculty];t.status=status;
@@ -35,7 +47,7 @@ function seedTask(t,e,status,i){
   log(t,'focal',e,'Assigned to '+t.owner,t.instructions,(18+i)*86400000);
   if(status==='assigned')return;
   t.version=1;
-  const sub={version:1,ts:Date.now()-(10+i)*3600000,owner:t.owner,notes:`The ${e.programme} team has collated the ${t.title.toLowerCase()} for the current review. Please see the attached sample record.`,file:ClearFiles.sample(t)};
+  const sub={version:1,ts:now()-(10+i)*3600000,owner:t.owner,notes:`The ${e.programme} team has collated the ${t.title.toLowerCase()} for the current review. Please see the attached sample record.`,file:ClearFiles.sample(t)};
   t.submissions.push(sub);log(t,'lecturer',e,'Evidence submitted',sub.notes,(10+i)*3600000);
   if(status==='submitted')return;
   if(status==='returned'){t.comment='Please include the reporting period and an updated, dated copy of the supporting document.';log(t,'focal',e,'Returned for correction',t.comment,(8+i)*3600000);return}
@@ -62,15 +74,17 @@ function seed(){
     e.tasks.forEach((t,i)=>{t.due=offset(id==='pharm'&&[1,3,5].includes(i)?-1-i:Math.min(d,8+i));seedTask(t,e,ss[i],i)});
     return e;
   });
-  return {exercises:[mba,...more],created:Date.now(),revision:0};
+  return {exercises:[mba,...more],created:now(),revision:0};
 }
-const read=()=>{try{const x=JSON.parse(localStorage.getItem(KEY));if(x?.exercises?.some(e=>e.id==='mba'))return x}catch{}return null};
+const read=()=>{if(presenting)return null;try{const x=JSON.parse(localStorage.getItem(KEY));if(x?.exercises?.some(e=>e.id==='mba'))return x}catch{}return null};
 let state=read()||seed();
 let durable=true;
 function save(){
-  state.revision++;try{localStorage.setItem(KEY,JSON.stringify(state));durable=true}catch{durable=false}
+  state.revision++;
+  if(presenting)return;
+  try{localStorage.setItem(KEY,JSON.stringify(state));durable=true}catch{durable=false}
 }
-if(!read())save();
+if(!presenting&&!read())save();
 const overdue=t=>t.status!=='approved'&&t.due<today();
 function match(t,filter){
   if(!filter||filter==='all')return true;
@@ -101,7 +115,7 @@ function change(e,t,role,action,v={}){
       if(!reason)throw Error('Enter a summary of the evidence.');
       if(t.status==='returned'&&!v.file)throw Error('Attach the corrected evidence before resubmitting.');
       t.version++;
-      t.submissions.push({version:t.version,ts:Date.now(),owner:t.owner,notes:reason,file:v.file||null});
+      t.submissions.push({version:t.version,ts:now(),owner:t.owner,notes:reason,file:v.file||null});
       t.status='submitted';t.comment='';t.draft=null;
       log(t,role,e,t.version===1?'Evidence submitted':'Evidence resubmitted',v.file?.name||'Summary only · attachment outstanding');break;
     }
@@ -126,6 +140,36 @@ function create(faculty,framework,programme,due,by){
   for(const t of e.tasks)log(t,by,e,'Exercise opened',`Checklist issued to ${faculties[faculty].focal}`);
   state.exercises.unshift(e);save();return e;
 }
-window.ClearDemo={KEY,roles,names,faculties,templates,date,time,today,offset,actor,stats,match,overdue,change,create,
+// Build all steps with the same validation and actions as the hands-on exercise.
+// Keep the snapshots private so going back never edits a later step.
+function makeReplay() {
+  const copy = value => JSON.parse(JSON.stringify(value));
+  const exercise = state.exercises.find(e => e.id === 'mba');
+  const t = exercise.tasks.find(t => t.id === 'loop');
+  const snapshots = [copy(state)];
+  const sample = ClearFiles.sample({...t, owner:faculties[exercise.faculty].people[0]});
+  const steps = [
+    ['focal', 'assign', {owner:faculties[exercise.faculty].people[0], due:t.due, note:walkthrough.instructions}],
+    ['lecturer', 'submit', {note:walkthrough.summary}],
+    ['focal', 'return', {note:walkthrough.correction}],
+    ['lecturer', 'submit', {note:walkthrough.summary, file:sample}],
+    ['focal', 'verify', {note:walkthrough.verification}],
+    ['approver', 'approve', {note:walkthrough.approval}]
+  ];
+  steps.forEach(([role, action, values], index) => {
+    replayClock = replayEnd - (steps.length - index - 1) * 5 * 60000;
+    change(exercise, t, role, action, values);
+    snapshots.push(copy(state));
+  });
+  function restore(stage) {
+    if (!Number.isInteger(stage) || !snapshots[stage]) throw new RangeError('Unknown presentation stage.');
+    state = copy(snapshots[stage]);
+    return state;
+  }
+  restore(0);
+  return Object.freeze({restore, sample: Object.freeze(sample)});
+}
+const replay = presenting ? makeReplay() : null;
+window.ClearDemo={KEY,roles,names,faculties,templates,date,time,today,offset,actor,stats,match,overdue,change,create,presenting,replay,walkthrough,
   get state(){return state},get durable(){return durable},reset(){state=seed();save()},refresh(){const r=read();if(r)state=r}};
 })();

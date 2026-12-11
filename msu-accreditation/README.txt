@@ -6,7 +6,17 @@ Management & Science University
 ONLINE DEMONSTRATION
 --------------------
 Open https://igniteinnov.com/msu-accreditation/
-Choose Guided demo, then Start walkthrough. Follow the banner to switch roles
+Choose Guided demo to reopen the welcome screen at any time.
+Use https://igniteinnov.com/msu-accreditation/#presentation for a meeting.
+The guided presentation has 25 steps in six chapters. Choose Next or Previous
+or use the right and left arrow keys. Open the chapter menu to skip ahead.
+Press P to pause, F for full screen where supported, or Esc to leave the tour.
+The guide replays sample data and leaves the hands-on records unchanged.
+Select #demo to open the mode chooser or #practice for a hands-on session.
+
+HANDS-ON SIMULATION
+-------------------
+Choose Hands-on simulation and start the walkthrough. Follow the banner to switch roles
 and open the MBA task. During the first submission, choose Use sample response
 and submit without an attachment. The focal returns it. The lecturer can then
 choose Attach sample file and resubmit. Verify as the focal and approve as the
@@ -70,5 +80,6 @@ Logo reference: https://www.msu.edu.my/files/logo_msu.webp
 
 PRESENTATION TIP
 ----------------
-Open the online demonstration before your meeting, or keep the complete folder
-available and open index.html for an offline demonstration.
+Open the online presentation before your meeting. To present from a local copy,
+serve the complete folder over HTTP so all views share the same origin.
+Opening individual files directly may prevent the guided tour from loading.

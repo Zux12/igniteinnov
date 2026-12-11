@@ -2,6 +2,7 @@
 (() => {
   'use strict';
   const key = 'msu-clear-demo-v1';
+  const presenting = window.parent !== window && new URLSearchParams(location.search).get('present') === '1';
   const base = [
     {"id": 1, "standard": 1, "title": "Strategic Plan 2026-2030", "owner": "Dean's Office", "year": "2025/2026", "status": "Available", "version": "1.0", "action": "No immediate action required."},
     {"id": 2, "standard": 1, "title": "Strategic KPI Monitoring Report", "owner": "Dean's Office", "year": "2025/2026", "status": "Available", "version": "1.0", "action": "No immediate action required."},
@@ -58,7 +59,7 @@
   function refresh() {
     let tasks;
     try {
-      const session = JSON.parse(localStorage.getItem(key));
+      const session = presenting ? window.parent.ClearTourState : JSON.parse(localStorage.getItem(key));
       tasks = session?.exercises?.find(exercise => exercise.id === 'mba')?.tasks;
     } catch { /* Fall back to the sample inventory when storage is unavailable. */ }
     const byId = new Map();
@@ -97,10 +98,10 @@
       (item.revision ? ' · v' + item.revision : '') + ' · ' + item.status;
   }
 
-  window.ClearLegacy = {base, items, stats, loop, standard, loopSummary, subscribe, refresh};
+  window.ClearLegacy = {base, items, stats, loop, standard, loopSummary, subscribe, refresh, presenting};
   refresh();
   window.addEventListener('pageshow', refresh);
-  window.addEventListener('storage', event => {
+  if (!presenting) window.addEventListener('storage', event => {
     if (event.key === key || event.key === null) refresh();
   });
 

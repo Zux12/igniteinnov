@@ -1,5 +1,7 @@
 (() => {
   'use strict';
+  const presenting = window.parent !== window && new URLSearchParams(location.search).get('present') === '1';
+  const replayFiles = new Map();
   const namespace = 'msu-clear:accreditation:demo-files:v1';
   const sampleKey = namespace + ':sample:';
   const samples = new Map();
@@ -19,6 +21,7 @@
 
   // Open a short-lived connection and report success only after the transaction commits.
   async function useFiles(mode, operation) {
+    if (presenting) throw new Error('Presentation files are held in memory.');
     let db;
     try {
       db = await new Promise((resolve, reject) => {
@@ -53,7 +56,8 @@
     const name = filename(file.name);
     const id = 'file-' + uuid();
     const blob = file.slice(0, file.size, 'application/octet-stream');
-    await useFiles('readwrite', store => store.add({ name, blob }, id));
+    if (presenting) replayFiles.set(id, { name, blob });
+    else await useFiles('readwrite', store => store.add({ name, blob }, id));
     return { id, name, size: blob.size };
   }
 
@@ -87,8 +91,11 @@
       ]), ''
     ].join('\r\n');
     const record = { name, text };
-    try { localStorage.setItem(sampleKey + id, JSON.stringify(record)); }
-    catch (_) { samples.set(id, record); }
+    if (presenting) samples.set(id, record);
+    else {
+      try { localStorage.setItem(sampleKey + id, JSON.stringify(record)); }
+      catch (_) { samples.set(id, record); }
+    }
     return { id, name, size: new Blob([text]).size };
   }
 
@@ -98,14 +105,14 @@
     let record;
     if (id.startsWith('sample-')) {
       record = samples.get(id);
-      if (!record) {
+      if (!record && !presenting) {
         try { record = JSON.parse(localStorage.getItem(sampleKey + id)); }
         catch (_) { throw new Error(missing); }
       }
       if (!record || typeof record.text !== 'string') throw new Error(missing);
       record.blob = new Blob([record.text], { type: 'text/plain;charset=utf-8' });
     } else {
-      record = await useFiles('readonly', store => store.get(id));
+      record = presenting ? replayFiles.get(id) : await useFiles('readonly', store => store.get(id));
     }
     if (!record || !(record.blob instanceof Blob)) throw new Error(missing);
     const link = document.createElement('a');
@@ -123,6 +130,7 @@
 
   async function reset() {
     samples.clear();
+    if (presenting) { replayFiles.clear(); return; }
     try {
       for (let i = localStorage.length - 1; i >= 0; i--) {
         const key = localStorage.key(i);

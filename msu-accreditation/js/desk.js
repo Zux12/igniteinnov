@@ -30,7 +30,7 @@ const stage=t=>tag(D.names[t.status],t.status);
 const empty=msg=>`<div class="cs-empty">${I('inbox',24)}<span>${h(msg)}</span></div>`;
 const root=$('workspace'),pane=$('drawer'),sessionKey='msu-clear-view-v1';
 let view={role:'registrar',eid:'mba',person:'',page:'home',filter:'all',guide:false,scope:'all'};
-try{Object.assign(view,JSON.parse(sessionStorage.getItem(sessionKey))||{})}catch{}
+if(!D.presenting)try{Object.assign(view,JSON.parse(sessionStorage.getItem(sessionKey))||{})}catch{}
 let selected=null,timer,chosenFile=null,busy=false;
 const all=()=>D.state.exercises;
 const findE=id=>all().find(e=>e.id===id);
@@ -41,7 +41,7 @@ const rows=es=>es.flatMap(e=>e.tasks.map(t=>({e,t})));
 const scope=()=>view.role==='registrar'?all():all().filter(e=>e.faculty===current().faculty);
 const visible=()=>rows(scope()).filter(({t})=>view.role!=='lecturer'||t.owner===view.person);
 const who=()=>view.role==='lecturer'?view.person:D.actor(view.role,current());
-const remember=()=>{try{sessionStorage.setItem(sessionKey,JSON.stringify(view))}catch{}};
+const remember=()=>{if(D.presenting)return;try{sessionStorage.setItem(sessionKey,JSON.stringify(view))}catch{}};
 function notify(msg){clearTimeout(timer);$('flash').textContent=msg;$('flash').hidden=false;timer=setTimeout(()=>$('flash').hidden=true,3400)}
 function shell(){
  const r=view.role,reg=r==='registrar',fac=F[current().faculty];
@@ -58,7 +58,7 @@ function shell(){
  ${B(view.guide?'Exit tour':'Guided demo','guide','cs-outline cs-guide-toggle',view.guide?'close':'play')}
  <button class="cs-person" data-act="roles" aria-label="Switch user. Current role ${D.roles[r]}"><span class="cs-avatar">${r==='registrar'?'RG':r==='lecturer'?'LE':r==='focal'?'FF':'QA'}</span><span><small>Switch user</small><strong>${h(D.roles[r])}</strong></span>${I('down',15)}</button></div>`;
  $('dashboard').hidden=!(reg&&['home','academic'].includes(view.page));
- $('storageNote').textContent=D.durable?'Saved in this browser · Sample data only':'Temporary session · Saving unavailable';
+ $('storageNote').textContent=D.presenting?'Guided presentation · Sample data only':D.durable?'Saved in this browser · Sample data only':'Temporary session · Saving unavailable';
  document.title=`MSU CLEAR · ${D.roles[r]}`;
 }
 function setRole(r,e=current(),person=''){
@@ -70,7 +70,7 @@ function openDialog(title,subtitle,html,compact=false){
  pane.innerHTML=`<div class="cs-dhead"><div><div class="cs-eyebrow">${h(subtitle)}</div><h2 id="drawerTitle">${h(title)}</h2></div><button type="button" class="cs-x" aria-label="Close" data-act="close">${I('close',19)}</button></div><div class="cs-dbody">${html}<p role="alert" id="formError" hidden></p></div>`;
  if(!pane.open)pane.showModal();pane.scrollTop=0;
 }
-function closeDialog(){if(location.hash==='#demo')history.replaceState(null,'',location.pathname+location.search);if(pane.open)pane.close();selected=null;chosenFile=null}
+function closeDialog(){if(pane.open)pane.close();selected=null;chosenFile=null}
 function fail(err){const line=$('formError');if(line&&pane.open){line.textContent=err.message||err;line.hidden=false;line.scrollIntoView({block:'nearest'})}else notify(err.message||err)}
 function rolePicker(){
  const a=current(),ft=F[a.faculty];
@@ -192,13 +192,13 @@ function guide(){
 }
 
 
-const historyBlock=t=>`<details class="cs-history"><summary>Activity history (${t.history.filter(x=>x.action!=='Draft saved'||view.role==='lecturer').length})</summary>${t.history.filter(x=>x.action!=='Draft saved'||view.role==='lecturer').map(x=>`<div><strong>${h(x.action)}${x.version?' · v'+x.version:''}</strong><small>${h(x.actor)} · ${h(D.time(x.ts))} MYT</small>${x.note?`<p>${h(x.note)}</p>`:''}</div>`).join('')||'<p>Waiting for assignment.</p>'}</details>`;
+const historyBlock=t=>`<details class="cs-history" data-tour="history"><summary>Activity history (${t.history.filter(x=>x.action!=='Draft saved'||view.role==='lecturer').length})</summary>${t.history.filter(x=>x.action!=='Draft saved'||view.role==='lecturer').map(x=>`<div><strong>${h(x.action)}${x.version?' · v'+x.version:''}</strong><small>${h(x.actor)} · ${h(D.time(x.ts))} MYT</small>${x.note?`<p>${h(x.note)}</p>`:''}</div>`).join('')||'<p>Waiting for assignment.</p>'}</details>`;
 const fileLink=(file,i)=>file?B(file.name,'download:'+i,'cs-file','download'):'<span class="cs-danger">Supporting attachment missing</span>';
 function versionBlock(t){
  return t.submissions.slice().reverse().map((x,i)=>{
   const label=`Version ${x.version} · ${h(x.owner)} · ${D.time(x.ts)}`;
   const html=`<p class="cs-preserve">${h(x.notes)}</p>${fileLink(x.file,x.version)}`;
-  return i?`<details class="cs-history"><summary>${label}</summary>${html}</details>`:`<div class="cs-sub"><h4>${label}</h4>${html}</div>`;
+  return i?`<details class="cs-history" data-tour="previous-version"><summary>${label}</summary>${html}</details>`:`<div class="cs-sub"><h4>${label}</h4>${html}</div>`;
  }).join('');
 }
 function actionRole(t){
@@ -216,28 +216,28 @@ function taskView(e,t){
  const f=F[e.faculty],r=view.role,s=t.status,last=t.submissions.at(-1),guided=view.guide&&t.id==='loop';
  const [n,rr,tt,nn]=nextStep();
  let content=`<div class="cs-line">${stage(t)}<span class="${D.overdue(t)?'cs-danger':''}">Due ${D.date(t.due)}</span></div>
- <div class="cs-intro"><p>${h(t.description)}</p>${t.owner?`<div class="cs-small">Contributor &nbsp; <b>${h(t.owner)}</b></div>`:''}
+ <div class="cs-intro"><p>${h(t.description)}</p>${t.owner?`<div class="cs-small" data-tour="assignee">Contributor &nbsp; <b>${h(t.owner)}</b></div>`:''}
  ${t.instructions?`<div class="cs-request"><b>Faculty instructions</b><p>${h(t.instructions)}</p></div>`:''}</div>
  ${guided&&r===rr&&n!==7?`<div class="cs-guidance">${I('play',15)}<span><b>Step ${n} of 7 · ${h(tt)}</b><p>${h(nn)}</p></span></div>`:''}
- ${t.comment?`<div class="cs-alert"><b>Correction requested</b><p>${h(t.comment)}</p></div>`:''}${notices(t)}`;
+ ${t.comment?`<div class="cs-alert" data-tour="correction"><b>Correction requested</b><p>${h(t.comment)}</p></div>`:''}${notices(t)}`;
  let form='',buttons='';
- const noteField=(label,txt='',hint='')=>`<label class="cs-field">${h(label)}<textarea rows="3" id="note" maxlength="2400" placeholder="${h(hint)}">${h(txt)}</textarea></label>`;
+ const noteField=(label,txt='',hint='')=>`<label class="cs-field" data-tour="${label==='Review comments'?'review-note':label==='Evidence summary'?'summary':'instructions'}">${h(label)}<textarea rows="3" id="note" maxlength="2400" placeholder="${h(hint)}">${h(txt)}</textarea></label>`;
  if(r==='focal'&&['unassigned','assigned'].includes(s)){
   const deadline=t.due<D.today()?D.offset(0):t.due;
-  const instructions=t.instructions||(t.id==='loop'?'Summarise the case-analysis results, describe the intervention and attach the improvement plan with a reassessment date.':'Summarise the reporting period and attach the current supporting record.');
+  const instructions=t.instructions||(t.id==='loop'?D.walkthrough.instructions:'Summarise the reporting period and attach the current supporting record.');
   form=`<div class="cs-fields"><label class="cs-field">Assign to<select id="owner">${options(f.people.map(x=>[x,x]),t.owner||f.people[0])}</select></label><label class="cs-field">Submission deadline<input type="date" id="due" min="${D.today()}" max="${e.due}" value="${deadline}"></label></div>${noteField('Instructions for the contributor',instructions)}`;
   buttons=(s==='assigned'?B('Send reminder','do:remind','cs-outline'):'')+B(s==='assigned'?'Update assignment':'Assign task','do:assign','cs-solid','arrow');
  }else if(r==='lecturer'&&t.owner===view.person&&['assigned','returned'].includes(s)){
   chosenFile=t.draft?t.draft.file:null;
   form=`<div class="cs-line cs-space"><h3>Your submission</h3>${B('Use sample response','sampletext','cs-quiet','star')}</div>
   ${noteField('Evidence summary',t.draft?.notes??last?.notes??'','Describe your findings and next steps.')}
-  <div class="cs-upload"><h4>Supporting evidence</h4><p>Sample files only. Up to 10 MB, stored in this browser.</p>
+  <div class="cs-upload"><h4>Supporting evidence</h4><p>${D.presenting?'Sample evidence for the guided presentation.':'Sample files only. Up to 10 MB, stored in this browser.'}</p>
   <div class="cs-actions"><label class="cs-btn cs-outline">${I('folder',16)}Choose file<input type="file" id="upload" accept=".pdf,.docx,.xlsx,.png,.jpg,.jpeg,.csv,.txt"></label>${B('Attach sample file','samplefile','cs-outline','plus')}</div>
   <div id="fileStatus" role="status"></div></div>`;
   buttons=B('Save draft','do:draft','cs-outline')+B(s==='returned'?'Resubmit evidence':'Submit evidence','do:submit','cs-solid','arrow');
  }else if((r==='focal'&&s==='submitted')||(r==='approver'&&s==='verified')){
   const back=r==='focal'?'return':'reject';
-  const comment=last?.file?'':'Please attach the improvement plan, including the action and reassessment date.';
+  const comment=last?.file?'':D.walkthrough.correction;
   form=noteField('Review comments',t.id==='loop'?comment:'','Explain any correction required, or add an approval note.');
   if(!last?.file)form+='<p class="cs-danger">An attachment is required for verification. Return this record for correction.</p>';
   buttons=B('Return for correction','do:'+back,'cs-outline','reset')+B(r==='focal'?'Verify & forward':'Approve evidence','do:'+(r==='focal'?'verify':'approve'),'cs-solid','tick',last?.file?'':'disabled');
@@ -310,7 +310,7 @@ async function handle(a){
     const x=e.faculty===fac?e:all().find(z=>z.faculty===fac);
     return pickRole(p,x,$('switchPerson').value);
   }
-  case 'guide':guide();break;
+  case 'guide':if(!view.guide&&window.ClearTour?.open)window.ClearTour.open();else guide();break;
   case 'start':closeDialog();view.guide=true;setRole('registrar',mba());render(true);break;
   case 'next':pass(mba(),loop());break;
   case 'task':taskView(findE(p),get(p,k));break;
@@ -332,7 +332,7 @@ async function handle(a){
   }
   case 'sampletext':{
     const t=selected.t;
-    $('note').value=t.id==='loop'?'MBA case analysis reached 78% against the 80% target. We will introduce a worked case and rubric-based feedback, then reassess Analytical Decision-Making on 15 March 2027.':`The ${selected.e.programme} team has prepared the ${t.title.toLowerCase()} for the current review. The supporting record documents the findings and follow-up actions.`;
+    $('note').value=t.id==='loop'?D.walkthrough.summary:`The ${selected.e.programme} team has prepared the ${t.title.toLowerCase()} for the current review. The supporting record documents the findings and follow-up actions.`;
     break;
   }
   case 'samplefile':chosenFile=ClearFiles.sample(selected.t);$('upload').value='';showFile();break;
@@ -382,7 +382,12 @@ pane.addEventListener('click',ev=>{if(ev.target===pane&&!busy){const b=pane.getB
 document.addEventListener('keydown',ev=>{if(ev.key==='Escape'&&!$('shade').hidden)handle('menu')});
 function route(){
  const [id,tid]=location.hash.slice(1).split('/');
- if(location.hash&&id!=='demo')history.replaceState(null,'',location.pathname+location.search);
+ if(['demo','presentation','practice'].includes(id)){
+   // The presentation host owns these hashes. Preserve the user's workspace.
+   if(!root.firstElementChild)render();
+   return;
+ }
+ if(location.hash)history.replaceState(null,'',location.pathname+location.search);
  if(id==='approvals'){pickRole('approver',mba());return}
  if(findE(id)){
   const e=findE(id);setRole('registrar',e);detail(e);const t=get(id,tid);if(t)taskView(e,t);return;
@@ -390,17 +395,57 @@ function route(){
  if(id==='registrar'){pickRole('registrar',mba());return}
  if(id==='academic'){setRole('registrar',mba());go('academic');return}
  if(id==='switch'){render();rolePicker();return}
- if(id==='demo'){setRole('registrar',mba());view.guide=false;}render();if(id==='demo')guide();
+ render();
 }
-window.addEventListener('hashchange',route);
+
 function sync(){
  const old=D.state;D.refresh();const recent=D.state;
  if(old.revision!==recent.revision||old.created!==recent.created){
   closeDialog();render();notify('Exercise updated in another tab.');
  }
 }
-window.addEventListener('storage',ev=>{if(ev.key===D.KEY)sync()});
-window.addEventListener('pageshow',ev=>{if(ev.persisted)sync()});
-route();
+if (D.presenting) {
+  // The host changes slides synchronously. No actions on the preview can
+  // navigate into the hands-on app or update another tab's session.
+  document.addEventListener('click', ev => {
+    ev.preventDefault();
+    ev.stopImmediatePropagation();
+  }, true);
+  window.ClearReplay = Object.freeze({
+    show({role='registrar', stage=0, drawer=false, fill=false, attach=false, history=false}={}) {
+      if (!Object.hasOwn(D.roles, role)) throw new RangeError('Unknown presentation role.');
+      closeDialog();
+      D.replay.restore(stage);
+      view.guide = false;
+      setRole(role, mba(), loop().owner);
+      if (role === 'approver') view.filter = 'verified';
+      render(true);
+      if (drawer) {
+        taskView(mba(), loop());
+        if (role === 'lecturer' && $('fileStatus')) {
+          if (fill) $('note').value = D.walkthrough.summary;
+          if (attach) {
+            chosenFile = D.replay.sample;
+            showFile();
+          }
+        }
+        if (history) pane.querySelector('[data-tour="history"]').open = true;
+      }
+      return D.state;
+    }
+  });
+  window.ClearReplay.show();
+} else {
+  window.ClearHandsOn = () => {
+    closeDialog();
+    view.guide = false;
+    render();
+    guide();
+  };
+  window.addEventListener('hashchange',route);
+  window.addEventListener('storage',ev=>{if(ev.key===D.KEY)sync()});
+  window.addEventListener('pageshow',ev=>{if(ev.persisted)sync()});
+  route();
+}
 
 })();

@@ -28,6 +28,7 @@
 .meta-row{font-size:10px;color:var(--muted);margin-top:8px}
 @media(max-width:1100px){.report-grid{grid-template-columns:1fr}.summary-strip{grid-template-columns:repeat(2,1fr)}}
 </style>
+<link rel="stylesheet" href="css/presentation-modules.css?v=1">
 </head>
 <body>
 <div class="app">
@@ -114,7 +115,7 @@
 </div>
 
 <script src="data/faculty-data.js"></script>
-<script src="js/legacy-sync.js"></script>
+<script src="js/legacy-sync.js?v=tour1"></script>
 <script>
 const FACULTY = Array.isArray(window.SURIA_FACULTY_DATA) ? window.SURIA_FACULTY_DATA : [];
 
@@ -224,5 +225,6 @@ document.querySelectorAll(".generate").forEach(btn=>btn.addEventListener("click"
 document.querySelectorAll(".open").forEach(btn=>btn.addEventListener("click",()=>window.location.href=btn.dataset.target));
 ClearLegacy.subscribe(()=>{if(currentReport) generate(currentReport);});
 </script>
+<script src="js/presentation-modules.js?v=1"></script>
 </body>
 </html>

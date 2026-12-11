@@ -1,0 +1,133 @@
+/* Only the presentation iframe receives this root class. The parent controls
+   scrolling, so keep the highlighted surface in normal document flow. */
+.clear-chapter .topbar{position:relative}
+.clear-chapter .content{padding-bottom:max(50vh,320px)}
+.clear-chapter .main,.clear-chapter .grid2>*,.clear-chapter .report-grid>*{min-width:0}
+.clear-chapter .forecast-shell{grid-template-columns:minmax(0,1fr)}
+.clear-chapter #chapterForecast{order:-1;padding:20px 22px;color:white}
+.clear-chapter #chapterForecast h4{color:#f0f0f0;font-size:14px;line-height:1.3;margin-bottom:4px}
+.clear-chapter #chapterForecast .fp-row:not([hidden]){
+  display:grid;grid-template-columns:minmax(0,1fr) auto;align-items:center;
+  gap:5px 10px;border:0;padding:10px 0
+}
+.clear-chapter #chapterForecast .fp-row small{
+  font-size:14px;letter-spacing:0;text-transform:none;color:#fff;margin:0
+}
+.clear-chapter #chapterForecast .fp-row strong{font-size:24px;line-height:1.15}
+.clear-chapter #chapterForecast [data-series=pace]{--ink:#ff777b}
+.clear-chapter #chapterForecast [data-series=goal]{--ink:#71dcb6}
+.clear-chapter #chapterForecast [data-series]:not([data-series=gap])::after{
+  content:"";grid-column:1/-1;height:8px;border-radius:6px;
+  background:linear-gradient(to right,var(--ink) var(--portion),#525252 var(--portion))
+}
+.clear-chapter #chapterForecast [data-series=gap]:not([hidden]){
+  border-top:1px solid #555;margin-top:6px;padding-bottom:0
+}
+.clear-chapter #chapterForecast [data-series=gap] strong{font-size:18px;color:#ffabac}
+
+.clear-chapter #chapterScenario{max-width:930px;margin-inline:auto;padding:20px}
+.clear-chapter #chapterScenario .card-header{margin:0 0 13px}
+.clear-chapter #chapterScenario .card-header h3{font-size:19px}
+.clear-chapter #chapterScenario .card-header p{font-size:13px;line-height:1.4;color:#555}
+.clear-chapter #chapterScenario .grid2.equal{
+  grid-template-columns:minmax(0,1.3fr) minmax(220px,1fr);align-items:center;
+  margin:0;gap:22px
+}
+.clear-chapter #chapterScenario .quality-row{padding:6px 0 2px;border:none;font-size:14px}
+.clear-chapter #chapterScenario .quality-row strong{white-space:nowrap;font-variant-numeric:tabular-nums}
+.clear-chapter #chapterScenario input[type=range]{display:block;accent-color:var(--purple);margin:3px 0 6px}
+.clear-chapter #chapterScenario .insight{padding:14px;border-left-width:1px}
+.clear-chapter #chapterScenario .insight h3{font-size:14px;margin:0}
+.clear-chapter #chapterScenario #sf{font-size:40px!important;margin:6px 0!important;line-height:1.1}
+.clear-chapter #chapterScenario #sd{font-size:13px;line-height:1.4;color:#343434}
+.clear-chapter #chapterScenario #st{font-size:12px;line-height:1.3;margin-top:7px;padding:6px 4px}
+.clear-chapter #chapterScenario .chapter-scale{
+  position:relative;height:9px;background:#e0d9da;border-radius:10px;margin:10px 4px 6px
+}
+.clear-chapter #chapterScenario .chapter-scale span{
+  display:block;background:var(--purple);width:var(--portion);height:100%;border-radius:inherit
+}
+.clear-chapter #chapterScenario .chapter-scale i{
+  position:absolute;left:90%;width:2px;background:#151515;top:-4px;bottom:-4px
+}
+.clear-chapter #chapterScenario .chapter-target{font-size:11px;font-weight:700;color:#353535;text-align:right;margin:0 4px 4px}
+.clear-chapter #chapterScenario .reached{background:#f0faf5;border-color:#a4d8bc}
+.clear-chapter #chapterScenario .reached :is(h3,#sf){color:#106343!important}
+.clear-chapter #chapterScenario .reached .chapter-scale span{background:#13825a}
+.clear-chapter #chapterScenario .reached #st{color:#105c41;background:#dcf3e7;border-color:#b5e1cc}
+
+.clear-chapter #chapterReport{border-color:#e5a8ac;box-shadow:0 2px 12px #3017180a}
+.clear-chapter #chapterReport h3{font-size:18px;line-height:1.23}
+.clear-chapter #chapterReport p{color:#424750;font-size:14px;line-height:1.45;min-height:0}
+.clear-chapter #chapterReport .btn{padding:10px 19px;font-size:14px}
+.clear-chapter #chapterBrief{background:white;padding:18px;border:1px solid #e3e3e3;border-radius:12px}
+.clear-chapter #chapterBrief h2{font-size:21px;line-height:1.25;margin-bottom:4px}
+.clear-chapter #chapterBrief p{font-size:14px;line-height:1.45;color:#313943}
+.clear-chapter #chapterBrief .summary-strip{grid-template-columns:repeat(4,minmax(0,1fr));gap:10px;margin:14px 0}
+.clear-chapter #chapterBrief .summary-box small{font-size:13px;color:#444}
+.clear-chapter #chapterBrief .summary-box strong{font-size:24px;line-height:1.15}
+.clear-chapter #chapterBrief .summary-box:nth-child(3){order:-2;background:#eef9f3;border-color:#b8dfc9}
+.clear-chapter #chapterBrief .summary-box:nth-child(3) strong{color:#116346}
+.clear-chapter #chapterBrief .summary-box:nth-child(4){order:-1;background:#fff4f4;border-color:#f0c3c5}
+.clear-chapter #chapterBrief .summary-box:nth-child(4) strong{color:#ae1a20}
+.clear-chapter #chapterBrief .chapter-status{font-weight:600;color:#155738}
+.clear-chapter #chapterBrief .meta-row{font-size:11px;margin-top:4px}
+
+@media(max-width:1050px){
+  .clear-chapter .sidebar{display:none}
+  .clear-chapter .main{margin-left:0;width:100%}
+  .clear-chapter .content{padding-inline:18px}
+  .clear-chapter .report-grid{grid-template-columns:repeat(2,minmax(0,1fr))}
+}
+@media(max-width:700px),(max-height:590px){
+  .clear-chapter .content{padding-inline:12px}
+  .clear-chapter .topbar{padding-inline:14px}
+  .clear-chapter .topbar .prototype-tag,.clear-chapter .hero-data{display:none}
+  .clear-chapter .grid2{grid-template-columns:minmax(0,1fr)}
+  .clear-chapter .card,.clear-chapter .output{padding:10px}
+  .clear-chapter .hero{padding:16px}
+  .clear-chapter .hero h1{font-size:20px}
+  .clear-chapter .card-header{flex-wrap:wrap}
+  .clear-chapter #chapterForecast{padding:14px 16px}
+  .clear-chapter #chapterForecast .fp-row:not([hidden]){padding:7px 0}
+  .clear-chapter #chapterForecast .fp-row small,.clear-chapter #chapterForecast h4{font-size:13px}
+  .clear-chapter #chapterForecast .fp-row strong{font-size:21px}
+  .clear-chapter #chapterScenario{padding:12px}
+  .clear-chapter #chapterScenario .card-header{margin-bottom:8px}
+  .clear-chapter #chapterScenario .card-header h3{font-size:16px}
+  .clear-chapter #chapterScenario .card-header p,.clear-chapter #chapterScenario .pill{display:none}
+  .clear-chapter #chapterScenario .grid2.equal{gap:10px}
+  .clear-chapter #chapterScenario .quality-row{padding:2px 0;font-size:12px;gap:5px}
+  .clear-chapter #chapterScenario input[type=range]{margin:1px 0 4px;min-width:0}
+  .clear-chapter #chapterScenario .insight{padding:10px}
+  .clear-chapter #chapterScenario #sf{font-size:30px!important;margin:3px 0!important}
+  .clear-chapter #chapterScenario #sd,.clear-chapter #chapterScenario #st{font-size:12px}
+  .clear-chapter #chapterReport{padding:14px}
+  .clear-chapter #chapterBrief{padding:12px}
+  .clear-chapter #chapterBrief h2{font-size:17px}
+  .clear-chapter #chapterBrief p{font-size:12px;line-height:1.4}
+  .clear-chapter #chapterBrief .summary-strip{gap:6px;margin:10px 0}
+  .clear-chapter #chapterBrief .summary-box{padding:9px}
+  .clear-chapter #chapterBrief .summary-box small{font-size:12px}
+  .clear-chapter #chapterBrief .summary-box strong{font-size:21px}
+}
+@media(max-width:620px){
+  .clear-chapter .report-grid{grid-template-columns:minmax(0,1fr)}
+  .clear-chapter #chapterScenario .grid2.equal{grid-template-columns:minmax(0,1fr)}
+  .clear-chapter #chapterScenario .grid2.equal>div:first-child{
+    display:grid;grid-template-columns:minmax(0,2.5fr) minmax(65px,1fr);gap:2px 10px;align-items:center
+  }
+  .clear-chapter #chapterScenario .quality-row{min-height:26px}
+  .clear-chapter #chapterScenario input[type=range]{margin:0}
+  .clear-chapter #chapterScenario .insight{
+    display:grid;grid-template-columns:auto minmax(0,1fr);gap:3px 10px;align-items:center
+  }
+  .clear-chapter #chapterScenario .insight h3{font-size:12px;grid-column:1/-1}
+  .clear-chapter #chapterScenario #sf{grid-row:2/4}
+  .clear-chapter #chapterScenario .chapter-scale{margin:7px 3px 1px}
+  .clear-chapter #chapterScenario .chapter-target{margin:1px 3px 0}
+  .clear-chapter #chapterScenario #sd{grid-column:1/-1}
+  .clear-chapter #chapterScenario #st{display:none}
+  .clear-chapter #chapterBrief .summary-strip{grid-template-columns:repeat(2,minmax(0,1fr))}
+  .clear-chapter #chapterBrief .summary-box:nth-child(-n+2){display:none}
+}

@@ -7,6 +7,11 @@
 <meta name="description" content="Experience a simulated MSU accreditation exercise from assignment and submission through faculty review and approval.">
 <link rel="stylesheet" href="css/platform.css">
 <link rel="stylesheet" href="css/workflow.css">
+<link rel="stylesheet" href="css/tour.css?v=1">
+<script>
+if (window !== window.parent && new URLSearchParams(location.search).get('present') === '1') document.documentElement.classList.add('ct-scene');
+window.clearEntryHash=location.hash;
+</script>
 </head>
 <body>
 <div class="app" id="clearApp">
@@ -78,8 +83,9 @@
 <div id="flash" role="status" aria-live="polite" hidden></div>
 <script src="data/faculty-data.js"></script>
 <script src="js/platform.js?v=roles1"></script>
-<script src="js/attachments.js"></script>
-<script src="js/legacy-sync.js"></script>
-<script src="js/workflow.js"></script>
-<script src="js/desk.js"></script>
+<script src="js/attachments.js?v=tour1"></script>
+<script src="js/legacy-sync.js?v=tour1"></script>
+<script src="js/workflow.js?v=tour1"></script>
+<script src="js/desk.js?v=tour1"></script>
+<script src="js/tour.js?v=1"></script>
 </body></html>

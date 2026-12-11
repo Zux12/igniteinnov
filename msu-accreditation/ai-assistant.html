@@ -47,6 +47,7 @@
 @media(max-width:1250px){.forecast-shell{grid-template-columns:1fr}.model-metrics{grid-template-columns:repeat(3,1fr)}}
 
 </style>
+<link rel="stylesheet" href="css/presentation-modules.css?v=1">
 </head>
 <body>
 <div class="app">
@@ -217,7 +218,7 @@ fill="#c51f26" opacity=".10"/>
 </div>
 
 <script src="data/faculty-data.js"></script>
-<script src="js/legacy-sync.js"></script>
+<script src="js/legacy-sync.js?v=tour1"></script>
 <script>
 const risks=[["S1",24],["S2",48],["S3",55],["S4",12],["S5",39],["S6",47],["S7",45],["S8",10],["S9",76]];
 riskRows.innerHTML=risks.map(r=>'<div class="bar-row"><div class="bar-label">'+r[0]+'</div><div class="bar-track"><div class="bar-fill" style="width:'+r[1]+'%"></div></div><div class="bar-value">'+r[1]+'%</div></div>').join("");
@@ -325,5 +326,6 @@ function answer(q) {
 function send(q){if(!q.trim())return;let u=document.createElement("div"),b=document.createElement("div");u.className="message user";u.textContent=q;b.className="message bot";b.textContent=answer(q);chat.appendChild(u);chat.appendChild(b);chat.scrollTop=chat.scrollHeight}
 ask.onclick=()=>{send(input.value);input.value=""};input.addEventListener("keydown",e=>{if(e.key==="Enter")ask.click()});document.querySelectorAll("[data-q]").forEach(b=>b.onclick=()=>send(b.dataset.q));
 </script>
+<script src="js/presentation-modules.js?v=1"></script>
 </body>
 </html>
