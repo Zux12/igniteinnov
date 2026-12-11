@@ -18,38 +18,82 @@
 .log{padding:9px 0;border-bottom:1px solid #efefef;font-size:10px}.log:last-child{border-bottom:0}.log b{color:var(--navy)}
 .switch-row{display:flex;justify-content:space-between;align-items:center;padding:11px 0;border-bottom:1px solid #efefef;font-size:10px}.switch-row:last-child{border-bottom:0}.switch{width:38px;height:20px;border-radius:20px;background:#dedede;position:relative;cursor:pointer}.switch.on{background:var(--green)}.switch:after{content:"";position:absolute;width:16px;height:16px;border-radius:50%;background:#fff;top:2px;left:2px;transition:.2s}.switch.on:after{left:20px}
 @media(max-width:1100px){.kpi-grid{grid-template-columns:repeat(2,1fr)}.admin-grid{grid-template-columns:1fr}.form-grid{grid-template-columns:1fr}.role-row{grid-template-columns:1.2fr repeat(5,.6fr)}}
+a.btn{text-decoration:none;display:inline-block;white-space:nowrap}
+.admin-grid>*{min-width:0}
+.queue-link,.audit-link{display:block;text-decoration:none;color:var(--text);overflow-wrap:anywhere;padding:13px 8px;border-bottom:1px solid var(--border);font-size:12px;line-height:1.45}
+.queue-link:last-child,.audit-link:last-child{border-bottom:none}
+.queue-link:hover,.audit-link:hover{background:#fafafa}
+.queue-link strong,.audit-link strong{display:block;margin-bottom:4px}
+.queue-link small,.audit-link small{display:block;color:#535866;font-size:11px;line-height:1.55}
+.queue-link .reviewer{margin-top:5px;color:#a21a20}
+.queue-list,.recent-list{max-height:420px;overflow:auto}
+.demo-roles{margin-bottom:20px}
+.demo-roles dl{display:grid;grid-template-columns:repeat(4,1fr);gap:18px}
+.demo-roles dt{font-weight:700;font-size:13px;margin-bottom:5px}
+.demo-roles dd,.muted-admin{font-size:12px;line-height:1.55;color:#505762}
+.example-panel summary{cursor:pointer;font-size:15px;font-weight:700}
+.example-panel .muted-admin{margin:8px 0 18px}
+.example-panel .admin-grid:last-child{margin-bottom:0}
+.admin-grid .card-header{align-items:center;flex-wrap:wrap}
+@media(max-width:850px){.demo-roles dl{grid-template-columns:repeat(2,1fr)}}
+@media(max-width:560px){.demo-roles dl{grid-template-columns:1fr}.example-panel{padding:12px}.example-panel .card{padding:10px}.example-panel .role-row{font-size:9px;gap:4px;grid-template-columns:1fr repeat(5,.7fr);overflow-wrap:anywhere}.example-panel .tick{padding:3px}}
 </style>
 </head>
 <body>
 <div class="app">
 <aside class="sidebar">
 <div class="brand"><h1>MSU CLEAR</h1><span>Centralised Learning, Evidence &amp; Accreditation Readiness</span></div>
-<div class="nav-title">Overview</div><a class="nav-item" href="index.html"><span class="dot"></span> Executive Dashboard</a>
+<div class="nav-title">Overview</div><a class="nav-item" href="index.html#registrar"><span class="dot"></span> Executive Dashboard</a><a class="nav-item" style="text-decoration:none" href="index.html#switch"><span class="dot"></span> Switch User</a>
 <div class="nav-title">Accreditation</div><a class="nav-item" href="faculty.html"><span class="dot"></span> Faculty & Academic</a><a class="nav-item" href="faculty-sufficiency.html"><span class="dot"></span> Faculty Sufficiency</a><a class="nav-item" href="aol.html"><span class="dot"></span> AoL & Curriculum</a><a class="nav-item" href="aacsb.html"><span class="dot"></span> AACSB Readiness</a><a class="nav-item" href="evidence.html"><span class="dot"></span> Evidence Repository</a>
 <div class="nav-title">Intelligence</div><a class="nav-item" href="research.html"><span class="dot"></span> Research & Impact</a><a class="nav-item" href="reports.html"><span class="dot"></span> Reports</a><a class="nav-item" href="ai-assistant.html"><span class="dot"></span> CLEAR AI</a>
 <div class="nav-title">System</div><a class="nav-item" href="data-centre.html"><span class="dot"></span> Data Centre</a><a class="nav-item active" href="administration.html"><span class="dot"></span> Administration</a>
 </aside>
 
 <main class="main">
-<header class="topbar"><div><h2>MSU CLEAR Administration</h2><p>Governance · Access Control · Accreditation Configuration · Audit</p></div><div class="prototype-tag">MSU DEMO · SAMPLE DATA</div></header>
+<header class="topbar"><div><h2>MSU CLEAR Administration</h2><p>Governance · Access Control · Accreditation Configuration · Audit</p></div><a class="prototype-tag" style="text-decoration:none;white-space:nowrap" href="index.html#switch">SWITCH USER · DEMO</a></header>
 
 <div class="content">
 <section class="hero purple">
-<div><h1>CLEAR Administration & Governance</h1><p>Control who can view, edit, approve and configure accreditation information. This module also provides the future configuration layer for accreditation timelines, rule sets, AI governance and system-wide auditability.</p></div>
-<div class="hero-data"><strong>RBAC + AUDIT</strong><span>Prototype governance controls</span></div>
+<div><h1>Administration &amp; Governance</h1><p>Review verified submissions from all faculties and follow each decision back to the supporting evidence.</p></div>
+<div class="hero-data"><strong>All exercises</strong><span>Shared demo in this browser</span></div>
 </section>
 
-<div class="kpi-grid">
-<div class="kpi"><small>Active Users</small><div class="v">28</div><span class="status amber">DEMO</span></div>
-<div class="kpi"><small>Configured Roles</small><div class="v">5</div><span class="status">RBAC</span></div>
-<div class="kpi"><small>Pending Approvals</small><div class="v">3</div><span class="status amber">ACTION</span></div>
-<div class="kpi"><small>Audit Events Today</small><div class="v">17</div><span class="status amber">DEMO</span></div>
-<div class="kpi"><small>AI Governance Status</small><div class="v" style="font-size:20px">CONTROLLED</div><span class="status">HUMAN OVERSIGHT</span></div>
+<div class="kpi-grid" aria-label="Exercise overview" aria-live="polite">
+<div class="kpi"><small>Demo roles</small><div class="v" id="roleCount"></div><span class="status">ACTIVE</span></div>
+<div class="kpi"><small>Exercises</small><div class="v" id="exerciseCount"></div><span class="status">ALL FACULTIES</span></div>
+<div class="kpi"><small>Faculty review</small><div class="v" id="submittedCount"></div><small>Submitted by contributors</small></div>
+<div class="kpi"><small>Pending approvals</small><div class="v" id="pendingCount"></div><small>Verified by faculty</small></div>
+<div class="kpi"><small>Approved evidence</small><div class="v" id="approvedCount"></div><small id="approvedTotal"></small></div>
 </div>
 
 <div class="admin-grid">
+<section class="card">
+<div class="card-header"><div><h3>Approval queue</h3><p>Verified submissions by deadline</p></div><a class="btn purple" href="index.html#approvals">Open approval desk</a></div>
+<div class="queue-list" id="approvalQueue"></div>
+</section>
+
+<section class="card">
+<div class="card-header"><div><h3>Recent audit log</h3><p>Latest 10 actions across all exercises · Malaysia time</p></div></div>
+<div class="recent-list" id="auditLog"></div>
+</section>
+</div>
+
+<section class="card demo-roles">
+<div class="card-header"><div><h3>Active demo roles</h3><p>Responsibilities in this exercise</p></div></div>
+<dl>
+<div><dt>Registrar</dt><dd>Opens exercises, monitors university progress and follows up with faculties.</dd></div>
+<div><dt>Faculty Focal</dt><dd>Assigns requests and checks each submission before forwarding or returning it.</dd></div>
+<div><dt>Lecturer</dt><dd>Provides the evidence, adds supporting files and corrects returned submissions.</dd></div>
+<div><dt>Dean / QA Approver</dt><dd>Approves verified evidence or sends it back with a reason.</dd></div>
+</dl>
+</section>
+
+<details class="card example-panel">
+<summary>Illustrative system configuration</summary>
+<p class="muted-admin">These examples show possible account, review and security settings. Changes here leave the four demo roles and all exercise records unchanged.</p>
+<div class="admin-grid">
 <div class="card">
-<div class="card-header"><div><h3>Role-Based Access Control</h3><p>Illustrative permission matrix</p></div><span class="pill">RBAC</span></div>
+<div class="card-header"><div><h3>Example permission matrix</h3><p>Possible future account types</p></div><span class="pill">RBAC</span></div>
 <div class="role-row head"><div>Role</div><div>View</div><div>Edit</div><div>Upload</div><div>Approve</div><div>Configure</div></div>
 <div class="role-row"><div>Dean</div><div><span class="tick yes">YES</span></div><div><span class="tick no">NO</span></div><div><span class="tick no">NO</span></div><div><span class="tick yes">YES</span></div><div><span class="tick no">NO</span></div></div>
 <div class="role-row"><div>AACSB Unit</div><div><span class="tick yes">YES</span></div><div><span class="tick yes">YES</span></div><div><span class="tick yes">YES</span></div><div><span class="tick yes">YES</span></div><div><span class="tick yes">YES</span></div></div>
@@ -59,14 +103,14 @@
 </div>
 
 <div class="card">
-<div class="card-header"><div><h3>Create Prototype User</h3><p>Illustrative account administration</p></div></div>
+<div class="card-header"><div><h3>Preview account</h3><p>Example account details</p></div></div>
 <div class="form-grid">
 <div class="form-group"><label>Name</label><input class="input" id="name" placeholder="User name"></div>
 <div class="form-group"><label>Role</label><select class="select" id="role"><option>Dean</option><option>AACSB Unit</option><option>Programme Coordinator</option><option>Faculty</option><option>Administrator</option></select></div>
 <div class="form-group"><label>Department / Programme</label><input class="input" placeholder="e.g. MBA / AACSB Unit"></div>
 <div class="form-group"><label>Status</label><select class="select"><option>Active</option><option>Inactive</option></select></div>
 </div>
-<button class="btn" id="create" style="margin-top:12px">Create Prototype User</button>
+<button class="btn" id="create" style="margin-top:12px">Preview account</button>
 <div id="createResult" class="note" style="display:none"></div>
 </div>
 </div>
@@ -82,7 +126,7 @@
 <div class="form-group"><label>Approval Buffer (days)</label><input class="input" type="number" value="10"></div>
 <div class="form-group"><label>Risk Warning Threshold (days)</label><input class="input" type="number" value="45"></div>
 </div>
-<button class="btn secondary" id="saveTimeline" style="margin-top:12px">Save Prototype Configuration</button>
+<button class="btn secondary" id="saveTimeline" style="margin-top:12px">Preview timeline settings</button>
 </div>
 
 <div class="card">
@@ -96,13 +140,6 @@
 
 <div class="admin-grid">
 <div class="card">
-<div class="card-header"><div><h3>Approval Workflow</h3><p>Illustrative accreditation governance queue</p></div></div>
-<div class="approval"><b>Internationalisation Evidence</b><p>Owner: International Office · Status: Pending approval.</p></div>
-<div class="approval"><b>Continuous Improvement Action Register</b><p>Owner: Quality Unit · Status: Pending approval.</p></div>
-<div class="approval"><b>Graduate Outcome Summary</b><p>Owner: Alumni / Industry Engagement · Status: Pending approval.</p></div>
-</div>
-
-<div class="card">
 <div class="card-header"><div><h3>AI Governance</h3><p>Control how AI may operate in CLEAR</p></div></div>
 <div class="switch-row"><span>AI Executive Recommendations</span><div class="switch on"></div></div>
 <div class="switch-row"><span>AI Evidence Gap Detection</span><div class="switch on"></div></div>
@@ -111,9 +148,7 @@
 <div class="switch-row"><span>Human Review Required</span><div class="switch on"></div></div>
 <div class="note">Production AI should provide recommendations and explainability while retaining appropriate human review for accreditation decisions.</div>
 </div>
-</div>
 
-<div class="admin-grid">
 <div class="card">
 <div class="card-header"><div><h3>Security & Integration Controls</h3><p>Illustrative system status</p></div></div>
 <div class="quality">
@@ -126,26 +161,89 @@
 </div>
 </div>
 
-<div class="card">
-<div class="card-header"><div><h3>Audit Trail</h3><p>Illustrative recent system activity</p></div></div>
-<div class="log"><b>15:42 · AACSB Unit</b><br>Evidence status changed: Standard 9 item marked pending approval.</div>
-<div class="log"><b>15:37 · Administrator</b><br>Faculty-data validation rule executed on 98 records.</div>
-<div class="log"><b>15:31 · Programme Coordinator</b><br>AoL improvement action updated for DBA.</div>
-<div class="log"><b>15:26 · AACSB Unit</b><br>Evidence repository reviewed for Standard 3.</div>
-<div class="log"><b>15:18 · System</b><br>CLEAR AI risk model refreshed.</div>
 </div>
-</div>
+</details>
 
+<div class="note" id="storageMessage" hidden>Changes are temporary because this browser could not save the exercise.</div>
 </div>
 </main>
 </div>
 
+<script src="js/legacy-sync.js"></script>
+<script src="js/attachments.js"></script>
+<script src="js/workflow.js"></script>
 <script>
+(() => {
+  'use strict';
+  const D = window.ClearDemo;
+  const byId = id => document.getElementById(id);
+  const text = (id, value) => { byId(id).textContent = value; };
+
+  // Text fields may contain contributor or programme input. Keep them as text.
+  function line(parent, tag, content, className) {
+    const node = document.createElement(tag);
+    if (className) node.className = className;
+    node.textContent = content;
+    parent.appendChild(node);
+  }
+  function link(parent, e, t, className) {
+    const node = document.createElement('a');
+    node.className = className;
+    node.href = 'index.html#' + encodeURIComponent(e.id) + '/' + encodeURIComponent(t.id);
+    parent.appendChild(node);
+    return node;
+  }
+  function render() {
+    D.refresh();
+    const exercises = D.state.exercises;
+    const rows = exercises.flatMap(e => e.tasks.map(t => ({e, t})));
+    const totals = D.stats(rows.map(row => row.t));
+    const pending = rows.filter(({t}) => t.status === 'verified')
+      .sort((a, b) => String(a.t.due).localeCompare(String(b.t.due)));
+    const history = rows.flatMap(({e, t}) => (t.history || [])
+      .filter(event => event.action !== 'Draft saved')
+      .map(event => ({e, t, event})))
+      .sort((a,b) => b.event.ts - a.event.ts).slice(0,10);
+    text('roleCount', Object.keys(D.roles).length);
+    text('exerciseCount', exercises.length);
+    text('submittedCount', totals.submitted);
+    text('pendingCount', pending.length);
+    text('approvedCount', totals.approved);
+    text('approvedTotal', 'Of ' + totals.total + ' requirements');
+    byId('storageMessage').hidden = D.durable;
+    const queue = byId('approvalQueue');
+    queue.replaceChildren();
+    if (!pending.length) line(queue, 'p', 'No submissions are awaiting approval.', 'muted-admin');
+    for (const {e, t} of pending) {
+      const node = link(queue, e, t, 'queue-link');
+      line(node,'strong',t.title + (t.version ? ' · v' + t.version : ''));
+      line(node,'small',[e.programme, e.framework, t.standard, 'Due ' + D.date(t.due)].join(' · '));
+      line(node,'small','Submitted by ' + (t.owner || 'contributor'));
+      line(node,'small','Awaiting ' + (D.faculties[e.faculty]?.approver || 'Dean / QA Approver') + ' →', 'reviewer');
+    }
+    const log = byId('auditLog');
+    log.replaceChildren();
+    if (!history.length) line(log,'p','The first exercise action will appear here.','muted-admin');
+    for (const {e, t, event} of history) {
+      const node = link(log, e, t, 'audit-link');
+      line(node, 'strong', event.action + (event.version ? ' · v' + event.version : ''));
+      line(node, 'small', e.programme + ' · ' + t.title);
+      line(node, 'small', D.time(event.ts) + ' · ' + (event.actor || D.roles[event.role] || 'Demo user'));
+    }
+  }
+  render();
+  window.addEventListener('pageshow', render);
+  window.addEventListener('storage', event => {
+    if (event.key !== null && event.key !== D.KEY) return;
+    if (event.newValue === null) location.reload();
+    else render();
+  });
+})();
 document.getElementById("create").onclick=()=>{
  const n=document.getElementById("name").value.trim(),box=document.getElementById("createResult");box.style.display="block";
- box.textContent=n?"Prototype user '"+n+"' created with role '"+document.getElementById("role").value+"'.":"Enter a user name first.";
+ box.textContent=n?"Account preview · "+n+" · "+document.getElementById("role").value:"Enter a user name first.";
 };
-document.getElementById("saveTimeline").onclick=()=>alert("Prototype accreditation timeline configuration saved.");
+document.getElementById("saveTimeline").onclick=()=>alert("Timeline preview only. The exercise deadlines stay the same.");
 document.getElementById("ruleBtn").onclick=()=>alert("Prototype rule review opened. Production rules would require authorised approval before activation.");
 document.querySelectorAll(".switch").forEach(s=>s.onclick=()=>s.classList.toggle("on"));
 </script>

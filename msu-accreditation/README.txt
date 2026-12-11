@@ -6,7 +6,19 @@ Management & Science University
 ONLINE DEMONSTRATION
 --------------------
 Open https://igniteinnov.com/msu-accreditation/
-Use the sidebar to move between the demonstration modules.
+Choose Guided demo, then Start walkthrough. Follow the banner to switch roles
+and open the MBA task. During the first submission, choose Use sample response
+and submit without an attachment. The focal returns it. The lecturer can then
+choose Attach sample file and resubmit. Verify as the focal and approve as the
+Dean / QA Approver. Return to the Registrar to see 16 of 24 items approved.
+Use Reset demo to restore the original examples, including the 15 of 24 MBA
+baseline. Reset removes locally added exercises, attachments and decisions.
+
+Switch user selects a simulated faculty and contributor. New exercise is
+available to the Registrar and Faculty Focal. The sample checklists are
+illustrative. The detailed AACSB modules cover the original MBA example.
+Each browser stores its own records and attachments. This demo has no live
+accounts, external notifications or central database. Use sample data only.
 
 OFFLINE COPY
 ------------
@@ -15,7 +27,8 @@ OFFLINE COPY
 3. Open index.html in Safari, Chrome or Edge.
 4. Use the sidebar to move between the demonstration modules.
 
-No internet connection, installation or server is required for the offline copy.
+For shared progress across modules, use the online address in one browser.
+Browser storage for locally opened files can vary.
 
 PAGES
 -----

@@ -31,7 +31,7 @@
 <aside class="sidebar">
 <div class="brand"><h1>MSU CLEAR</h1><span>Centralised Learning, Evidence &amp; Accreditation Readiness</span></div>
 <div class="nav-title">Overview</div>
-<a class="nav-item" href="index.html"><span class="dot"></span> Executive Dashboard</a>
+<a class="nav-item" href="index.html#registrar"><span class="dot"></span> Executive Dashboard</a><a class="nav-item" style="text-decoration:none" href="index.html#switch"><span class="dot"></span> Switch User</a>
 <div class="nav-title">Accreditation</div>
 <a class="nav-item" href="faculty.html"><span class="dot"></span> Faculty & Academic</a>
 <a class="nav-item" href="faculty-sufficiency.html"><span class="dot"></span> Faculty Sufficiency</a>
@@ -50,7 +50,7 @@
 <main class="main">
 <header class="topbar">
 <div><h2>MSU CLEAR AoL & Curriculum</h2><p>Assurance of Learning · Curriculum Mapping · Closing the Loop</p></div>
-<div class="prototype-tag">MSU DEMO · SAMPLE DATA</div>
+<a class="prototype-tag" style="text-decoration:none;white-space:nowrap" href="index.html#switch">SWITCH USER · DEMO</a>
 </header>
 
 <div class="content">
@@ -59,13 +59,14 @@
 <p>This prototype demonstrates how CLEAR could monitor programme learning goals, assessment completion, curriculum mapping and Closing-the-Loop actions. The values on this page are illustrative because this demonstration does not use live institutional AoL data.</p></div>
 <div class="hero-data"><strong>DEMO DATA</strong><span>Illustrative AoL workflow</span></div>
 </section>
+<section id="mbaWorkflow" class="card" aria-label="MBA evidence workflow" aria-live="polite" style="display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:12px;margin-bottom:20px;padding:15px 18px;border-left:4px solid var(--purple)"></section>
 
 <div class="kpi-grid">
 <div class="kpi"><div>Programmes</div><div class="v">3</div><span class="status amber">DEMO</span></div>
 <div class="kpi"><div>Learning Goals</div><div class="v">11</div><span class="status amber">DEMO</span></div>
 <div class="kpi"><div>Assessment Complete</div><div class="v">81%</div><span class="status amber">DEMO</span></div>
 <div class="kpi"><div>Closing the Loop</div><div class="v">66%</div><span class="status amber">DEMO</span></div>
-<div class="kpi"><div>Action Items</div><div class="v">8</div><span class="status red">ATTENTION</span></div>
+<div class="kpi"><div>Goals below target</div><div class="v" id="belowCount"></div><span class="status red">ATTENTION</span></div>
 </div>
 
 <div class="card" style="margin-bottom:20px">
@@ -91,7 +92,7 @@
 <div class="note">All AoL values are illustrative until MSU provides its approved programme learning goals, measures, thresholds and Closing-the-Loop evidence.</div>
 </div>
 <div class="card">
-<div class="card-header"><div><h3>Improvement Actions</h3><p>Illustrative follow-up items</p></div></div>
+<div class="card-header"><div><h3>Improvement Actions</h3><p>Programme follow-up and evidence review</p></div></div>
 <div id="actions"></div>
 </div>
 </div>
@@ -110,6 +111,7 @@
 </main>
 </div>
 
+<script src="js/legacy-sync.js"></script>
 <script>
 const programmes = {
   "MBA":{
@@ -120,7 +122,7 @@ const programmes = {
       {g:"LG3 Leadership & Communication",m:"Presentation rubric",target:80,actual:86,loop:"Completed",status:"On Track"},
       {g:"LG4 Ethics & Responsibility",m:"Integrated assignment",target:80,actual:82,loop:"Completed",status:"On Track"}
     ],
-    actions:["Review analytical decision-making assessment results","Document improvement action for LG2","Attach updated Closing-the-Loop evidence"],
+    actions:[],
     courses:[["Strategic Management","●","●","",""],["Business Analytics","","●","●",""],["Leadership & Organisation","●","","●",""],["Business Ethics","","","","●"]]
   },
   "EMBA":{
@@ -158,18 +160,32 @@ function renderCards(){
 }
 function renderDetail(){
   const p=programmes[selected];
+  const task=ClearLegacy.loop();
+  if(selected==="MBA"){
+    p.goals[1].loop = task.stage==="approved" ? "Reassessment due" : "Action required";
+    p.actions = [
+      "LG2 case analysis · 78% against an 80% target",
+      "Closing-the-Loop Evidence · "+task.stageText+" · "+task.status,
+      task.stage==="approved" ? "Repeat the assessment in the next cycle to check whether the change worked." : task.next
+    ];
+  }
   document.getElementById("programmeTitle").textContent=selected+" · Assurance of Learning";
   document.getElementById("programmeSub").textContent=p.goals.length+" learning goals · "+p.assessment+"% assessment completion · "+p.loop+"% Closing the Loop";
   document.getElementById("goalBody").innerHTML=p.goals.map(x=>'<tr><td>'+x.g+'</td><td>'+x.m+'</td><td>'+x.target+'%</td><td>'+x.actual+'%</td><td>'+x.loop+'</td><td><span class="badge '+badgeClass(x.status)+'">'+x.status.toUpperCase()+'</span></td></tr>').join("");
   const below=p.goals.filter(x=>x.actual<x.target).length;
   document.getElementById("insight").textContent=selected+" currently has "+below+" illustrative learning goal(s) below target. CLEAR can link those gaps to specific assessment evidence and Closing-the-Loop actions.";
+  if (selected==="MBA") {
+    document.getElementById("insight").textContent = "Analytical Decision-Making is two percentage points below target. " +
+      (task.stage==="approved" ? "The evidence has been approved. The learning result stays at 78% until the next assessment." : "The programme team needs to document the improvement and schedule a follow-up assessment.");
+  }
   document.getElementById("actions").innerHTML=p.actions.map(a=>'<div class="issue"><b>'+a+'</b><p>Programme: '+selected+' · Illustrative action item</p></div>').join("");
   const rows=p.courses;
   document.getElementById("matrixBody").innerHTML=rows.map(r=>'<tr><td>'+r[0]+'</td><td class="dotcell">'+r[1]+'</td><td class="dotcell">'+r[2]+'</td><td class="dotcell">'+r[3]+'</td><td class="dotcell">'+r[4]+'</td></tr>').join("");
 }
 function render(){renderCards();renderDetail();}
-document.getElementById("evidenceBtn").onclick=()=>window.location.href="evidence.html";
-render();
+document.getElementById("evidenceBtn").onclick=()=>window.location.href="evidence.html?standard=5";
+document.getElementById("belowCount").textContent = Object.values(programmes).flatMap(p=>p.goals).filter(g=>g.actual<g.target).length;
+ClearLegacy.subscribe(render);
 </script>
 </body>
 </html>

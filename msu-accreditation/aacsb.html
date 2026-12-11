@@ -27,7 +27,7 @@
 <div class="app">
 <aside class="sidebar">
 <div class="brand"><h1>MSU CLEAR</h1><span>Centralised Learning, Evidence &amp; Accreditation Readiness</span></div>
-<div class="nav-title">Overview</div><a class="nav-item" href="index.html"><span class="dot"></span> Executive Dashboard</a>
+<div class="nav-title">Overview</div><a class="nav-item" href="index.html#registrar"><span class="dot"></span> Executive Dashboard</a><a class="nav-item" style="text-decoration:none" href="index.html#switch"><span class="dot"></span> Switch User</a>
 <div class="nav-title">Accreditation</div>
 <a class="nav-item" href="faculty.html"><span class="dot"></span> Faculty & Academic</a>
 <a class="nav-item" href="faculty-sufficiency.html"><span class="dot"></span> Faculty Sufficiency</a>
@@ -44,13 +44,14 @@
 </aside>
 
 <main class="main">
-<header class="topbar"><div><h2>MSU CLEAR AACSB Readiness</h2><p>Standards 1–9 · Evidence Readiness · Management Attention</p></div><div class="prototype-tag">MSU DEMO · SAMPLE DATA</div></header>
+<header class="topbar"><div><h2>MSU CLEAR AACSB Readiness</h2><p>Standards 1–9 · Evidence Readiness · Management Attention</p></div><a class="prototype-tag" style="text-decoration:none;white-space:nowrap" href="index.html#switch">SWITCH USER · DEMO</a></header>
 <div class="content">
 
 <section class="hero purple">
 <div><h1>AACSB Evidence Readiness</h1><p>This prototype translates the illustrative accreditation evidence inventory into a Standards 1–9 management view. The percentages represent evidence availability, not an AACSB compliance determination.</p></div>
 <div class="hero-data"><strong id="overall">0%</strong><span>Overall evidence availability</span></div>
 </section>
+<section id="mbaWorkflow" class="card" aria-label="MBA evidence workflow" aria-live="polite" style="display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:12px;margin-bottom:20px;padding:15px 18px;border-left:4px solid var(--purple)"></section>
 
 <div class="metrics">
 <div class="metric"><div class="label">Mapped Standards</div><div class="value">9</div><div class="sub">AACSB Standards 1–9</div><span class="status">MAPPED</span></div>
@@ -81,10 +82,12 @@
 </main>
 </div>
 
+<script src="js/legacy-sync.js"></script>
 <script>
-const DATA=[{"standard": 1, "title": "Strategic Plan 2026-2030", "status": "Available"}, {"standard": 1, "title": "Strategic KPI Monitoring Report", "status": "Available"}, {"standard": 1, "title": "Continuous Improvement Action Register", "status": "Pending Approval"}, {"standard": 2, "title": "Annual Resource Allocation Report", "status": "Available"}, {"standard": 2, "title": "Digital and Learning Resources Inventory", "status": "Requires Update"}, {"standard": 3, "title": "Faculty Sufficiency and Qualification Summary", "status": "Requires Update"}, {"standard": 3, "title": "Faculty CV Repository", "status": "Available"}, {"standard": 3, "title": "Academic Qualification Evidence", "status": "Available"}, {"standard": 3, "title": "Teaching Load Report", "status": "Available"}, {"standard": 3, "title": "Professional Engagement Supporting Evidence", "status": "Missing"}, {"standard": 4, "title": "Programme Curriculum Map", "status": "Available"}, {"standard": 4, "title": "Curriculum Review Committee Minutes", "status": "Available"}, {"standard": 5, "title": "AoL Assessment Plan", "status": "Available"}, {"standard": 5, "title": "Closing-the-Loop Evidence", "status": "Requires Update"}, {"standard": 5, "title": "Assessment Results and Rubrics", "status": "Available"}, {"standard": 6, "title": "Student Progression and Completion Report", "status": "Available"}, {"standard": 6, "title": "Graduate Outcome Summary", "status": "Pending Approval"}, {"standard": 7, "title": "Teaching Evaluation Summary", "status": "Available"}, {"standard": 7, "title": "Teaching Innovation Evidence", "status": "Requires Update"}, {"standard": 8, "title": "Publication and Citation Summary", "status": "Available"}, {"standard": 8, "title": "Research Grants and Consultancy Evidence", "status": "Available"}, {"standard": 9, "title": "Industry Engagement Portfolio", "status": "Available"}, {"standard": 9, "title": "Internationalisation Evidence", "status": "Pending Approval"}, {"standard": 9, "title": "Societal Impact / SDG Evidence", "status": "Missing"}];
+const DATA = ClearLegacy.items;
 const NAMES={"1": "Strategic Planning", "2": "Resources", "3": "Faculty & Professional Staff", "4": "Curriculum", "5": "Assurance of Learning", "6": "Learner Progression", "7": "Teaching Effectiveness", "8": "Impact of Scholarship", "9": "Engagement & Societal Impact"};
-let selected=3;
+const requestedStandard = Number(new URLSearchParams(location.search).get('standard'));
+let selected = Object.hasOwn(NAMES, requestedStandard) ? requestedStandard : 5;
 
 function count(list,status){return list.filter(function(x){return x.status===status;}).length;}
 function readiness(list){return list.length?Math.round(count(list,"Available")/list.length*100):0;}
@@ -111,7 +114,7 @@ function renderDetail(){
  document.getElementById("detailTitle").textContent="Standard "+selected+" · "+NAMES[selected];
  document.getElementById("detailSub").textContent=p+"% evidence availability · "+count(list,"Available")+" of "+list.length+" items currently available";
  document.getElementById("detailBody").innerHTML='<div class="table-wrap"><table><thead><tr><th>Evidence</th><th>Status</th></tr></thead><tbody>'+
- list.map(function(x){return '<tr><td>'+x.title+'</td><td><span class="badge '+badgeClass(x.status)+'">'+x.status.toUpperCase()+'</span></td></tr>';}).join("")+
+ list.map(function(x){return '<tr><td><a style="color:var(--navy)" href="'+x.url+'">'+x.title+'</a><br><small>'+x.stageText+'</small></td><td><span class="badge '+badgeClass(x.status)+'">'+x.status.toUpperCase()+'</span></td></tr>';}).join("")+
  '</tbody></table></div>';
  const gaps=list.filter(function(x){return x.status!=="Available";});
  document.getElementById("insight").textContent=gaps.length
@@ -121,7 +124,7 @@ function renderDetail(){
 
 function renderPriority(){
  const gaps=DATA.filter(function(x){return x.status!=="Available";});
- document.getElementById("priorities").innerHTML=gaps.slice(0,7).map(function(x){
+ document.getElementById("priorities").innerHTML=!gaps.length ? '<p class="note">All evidence items are available for review.</p>' : gaps.map(function(x){
  return '<div class="issue"><strong>Standard '+x.standard+' · '+x.title+'</strong><p>'+x.status+' — review this item in the Evidence Repository.</p></div>';
  }).join("");
 }
@@ -136,7 +139,7 @@ function renderSummary(){
 }
 
 function render(){renderSummary();renderCards();renderDetail();renderPriority();}
-document.getElementById("openEvidence").onclick=function(){window.location.href="evidence.html";};
-render();
+document.getElementById("openEvidence").onclick=function(){window.location.href="evidence.html?standard="+selected;};
+ClearLegacy.subscribe(render);
 </script>
 </body></html>

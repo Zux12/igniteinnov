@@ -137,6 +137,7 @@ function renderFullFacultyRegistry(filter=""){
   renderFacultyRows("facultyRegistryBody", rows, false);
 }
 
+if (!document.getElementById("clearApp")) {
 const titles={
 dashboard:"MSU CLEAR Executive Dashboard",faculty:"Faculty & Academic",sufficiency:"Faculty Sufficiency",
 aol:"AoL & Curriculum",aacsb:"AACSB Readiness",evidence:"Evidence Repository",research:"Research & Impact",
@@ -225,5 +226,6 @@ if(facultySearchEl){
   facultySearchEl.addEventListener("input", e => renderFullFacultyRegistry(e.target.value));
 }
 
+}
 renderDashboardFromData();
 renderFullFacultyRegistry();
