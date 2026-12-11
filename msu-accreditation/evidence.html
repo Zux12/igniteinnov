@@ -1,0 +1,231 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>MSU CLEAR – Evidence Repository</title>
+<meta name="description" content="MSU CLEAR evidence repository demo. Explore sample accreditation evidence, ownership, review status and readiness workflows.">
+<link rel="stylesheet" href="css/platform.css">
+<style>
+.evgrid{display:grid;grid-template-columns:repeat(5,1fr);gap:14px;margin-bottom:20px}
+.ev{background:#fff;border:1px solid var(--border);border-radius:14px;padding:18px}
+.ev b{display:block;font-size:28px;color:var(--navy);margin:6px 0}
+.stdgrid{display:grid;grid-template-columns:repeat(9,1fr);gap:8px}
+.std{border:1px solid var(--border);background:#fff;border-radius:10px;padding:10px 5px;cursor:pointer}
+.std.active,.std:hover{border-color:var(--purple);background:#fff5f5}
+.toolbar{display:grid;grid-template-columns:1.4fr .7fr auto;gap:10px;margin-bottom:16px}
+.input,.select{width:100%;border:1px solid var(--border);border-radius:8px;padding:10px;background:#fff}
+.btn{border:0;background:var(--navy);color:#fff;padding:9px 12px;border-radius:8px;cursor:pointer}
+.action{border:0;background:none;color:var(--purple);font-weight:700;cursor:pointer}
+.attention{padding:12px;border:1px solid var(--border);border-radius:10px;margin-bottom:9px}
+.attention p{font-size:10px;color:var(--muted);margin-top:4px}
+.modal{position:fixed;inset:0;background:rgba(0,0,0,.45);display:none;align-items:center;justify-content:center;z-index:100}
+.modal.show{display:flex}
+.modalbox{background:#fff;width:min(650px,90vw);padding:24px;border-radius:14px}
+.modalbox h3{color:var(--navy);margin-bottom:12px}
+.nav-item{text-decoration:none}
+@media(max-width:1100px){.evgrid{grid-template-columns:repeat(2,1fr)}.stdgrid{grid-template-columns:repeat(3,1fr)}}
+</style>
+</head>
+<body>
+<div class="app">
+<aside class="sidebar">
+<div class="brand"><h1>MSU CLEAR</h1><span>Centralised Learning, Evidence &amp; Accreditation Readiness</span></div>
+<div class="nav-title">Overview</div>
+<a class="nav-item" href="index.html"><span class="dot"></span> Executive Dashboard</a>
+<div class="nav-title">Accreditation</div>
+<a class="nav-item" href="faculty.html"><span class="dot"></span> Faculty & Academic</a>
+<a class="nav-item" href="faculty-sufficiency.html"><span class="dot"></span> Faculty Sufficiency</a>
+<a class="nav-item" href="aol.html"><span class="dot"></span> AoL & Curriculum</a>
+<a class="nav-item" href="aacsb.html"><span class="dot"></span> AACSB Readiness</a>
+<a class="nav-item active" href="evidence.html"><span class="dot"></span> Evidence Repository</a>
+<div class="nav-title">Intelligence</div>
+<a class="nav-item" href="research.html"><span class="dot"></span> Research & Impact</a>
+<a class="nav-item" href="reports.html"><span class="dot"></span> Reports</a>
+<a class="nav-item" href="ai-assistant.html"><span class="dot"></span> CLEAR AI</a>
+<div class="nav-title">System</div>
+<a class="nav-item" href="data-centre.html"><span class="dot"></span> Data Centre</a>
+<a class="nav-item" href="administration.html"><span class="dot"></span> Administration</a>
+</aside>
+
+<main class="main">
+<header class="topbar">
+<div><h2>MSU CLEAR Evidence Repository</h2><p>Accreditation Evidence · Ownership · Readiness · Traceability</p></div>
+<div class="prototype-tag">MSU DEMO · SAMPLE DATA</div>
+</header>
+
+<div class="content">
+<section class="hero purple">
+<div><h1>Accreditation Evidence Repository</h1><p>One governed view of accreditation evidence across AACSB Standards 1–9. CLEAR identifies available, missing, outdated and pending evidence before accreditation review.</p></div>
+<div class="hero-data"><strong id="ready">0%</strong><span>Illustrative evidence readiness</span></div>
+</section>
+
+<div class="evgrid">
+<div class="ev">Evidence Items<b id="total">0</b><span class="status">INVENTORY</span></div>
+<div class="ev">Available<b id="available">0</b><span class="status">READY</span></div>
+<div class="ev">Requires Update<b id="update">0</b><span class="status amber">REVIEW</span></div>
+<div class="ev">Pending Approval<b id="pending">0</b><span class="status amber">PENDING</span></div>
+<div class="ev">Missing<b id="missing">0</b><span class="status red">ACTION</span></div>
+</div>
+
+<div class="card" style="margin-bottom:20px">
+<div class="card-header"><div><h3>Evidence Readiness by AACSB Standard</h3><p>Click a standard to filter the repository</p></div><span class="pill">STANDARDS 1–9</span></div>
+<div class="stdgrid" id="stdgrid"></div>
+</div>
+
+<div class="grid2">
+<div class="card">
+<div class="card-header"><div><h3>Evidence Register</h3><p id="subtitle">Showing all illustrative evidence items</p></div><button class="btn" id="add">+ Add Evidence</button></div>
+<div class="toolbar">
+<input class="input" id="search" placeholder="Search evidence or owner">
+<select class="select" id="status"><option value="">All Statuses</option><option>Available</option><option>Requires Update</option><option>Pending Approval</option><option>Missing</option></select>
+<button class="btn" id="clear">Clear</button>
+</div>
+<div class="table-wrap"><table><thead><tr><th>Evidence</th><th>Standard</th><th>Owner</th><th>Year</th><th>Status</th><th>Action</th></tr></thead><tbody id="body"></tbody></table></div>
+</div>
+
+<div>
+<div class="insight" style="margin-bottom:20px"><h3>CLEAR Evidence Intelligence</h3><p id="insight"></p><div class="note">Evidence records and readiness percentages are illustrative until MSU confirms its official checklist.</div></div>
+<div class="card"><div class="card-header"><div><h3>Management Attention</h3><p>Outstanding evidence actions</p></div></div><div id="attention"></div></div>
+</div>
+</div>
+
+<div class="card">
+<div class="card-header"><div><h3>Evidence Lifecycle</h3><p>Proposed accreditation evidence workflow</p></div></div>
+<div class="process">
+<div class="process-box"><strong>1. Capture</strong><span>Upload<br>Import<br>Link</span></div><div class="arrow">→</div>
+<div class="process-box"><strong>2. Classify</strong><span>Standard<br>Type<br>Year</span></div><div class="arrow">→</div>
+<div class="process-box"><strong>3. Assign</strong><span>Owner<br>Reviewer</span></div><div class="arrow">→</div>
+<div class="process-box"><strong>4. Validate</strong><span>Review<br>Approve</span></div><div class="arrow">→</div>
+<div class="process-box"><strong>5. Monitor</strong><span>Readiness<br>Gaps<br>Alerts</span></div>
+</div>
+</div>
+</div>
+</main>
+</div>
+
+<div class="modal" id="modal">
+<div class="modalbox">
+<h3 id="mtitle"></h3>
+<div id="mdetail"></div>
+<div class="note" id="mnote"></div>
+<p style="text-align:right;margin-top:15px"><button class="btn" id="close">Close</button></p>
+</div>
+</div>
+
+<script>
+const E = [{"id": 1, "standard": 1, "title": "Strategic Plan 2026-2030", "owner": "Dean's Office", "year": "2025/2026", "status": "Available", "version": "1.0", "action": "No immediate action required."}, {"id": 2, "standard": 1, "title": "Strategic KPI Monitoring Report", "owner": "Dean's Office", "year": "2025/2026", "status": "Available", "version": "1.0", "action": "No immediate action required."}, {"id": 3, "standard": 1, "title": "Continuous Improvement Action Register", "owner": "Quality Unit", "year": "2025/2026", "status": "Pending Approval", "version": "0.9", "action": "Obtain final approval before accreditation review."}, {"id": 4, "standard": 2, "title": "Annual Resource Allocation Report", "owner": "Administration", "year": "2025/2026", "status": "Available", "version": "1.0", "action": "No immediate action required."}, {"id": 5, "standard": 2, "title": "Digital and Learning Resources Inventory", "owner": "Administration", "year": "2025/2026", "status": "Requires Update", "version": "0.8", "action": "Update current digital-resource inventory."}, {"id": 6, "standard": 3, "title": "Faculty Sufficiency and Qualification Summary", "owner": "AACSB Unit", "year": "2025/2026", "status": "Requires Update", "version": "1.0", "action": "Validate faculty classifications and records requiring review."}, {"id": 7, "standard": 3, "title": "Faculty CV Repository", "owner": "Faculty Affairs", "year": "2025/2026", "status": "Available", "version": "2.1", "action": "No immediate action required."}, {"id": 8, "standard": 3, "title": "Academic Qualification Evidence", "owner": "Faculty Affairs", "year": "2025/2026", "status": "Available", "version": "1.4", "action": "No immediate action required."}, {"id": 9, "standard": 3, "title": "Teaching Load Report", "owner": "Academic Office", "year": "2025/2026", "status": "Available", "version": "1.0", "action": "No immediate action required."}, {"id": 10, "standard": 3, "title": "Professional Engagement Supporting Evidence", "owner": "Faculty Affairs", "year": "2025/2026", "status": "Missing", "version": "-", "action": "Assign owner and compile professional-engagement evidence."}, {"id": 11, "standard": 4, "title": "Programme Curriculum Map", "owner": "Academic Office", "year": "2025/2026", "status": "Available", "version": "1.3", "action": "No immediate action required."}, {"id": 12, "standard": 4, "title": "Curriculum Review Committee Minutes", "owner": "Academic Office", "year": "2025/2026", "status": "Available", "version": "1.0", "action": "No immediate action required."}, {"id": 13, "standard": 5, "title": "AoL Assessment Plan", "owner": "AoL Committee", "year": "2025/2026", "status": "Available", "version": "1.1", "action": "No immediate action required."}, {"id": 14, "standard": 5, "title": "Closing-the-Loop Evidence", "owner": "Programme Coordinators", "year": "2025/2026", "status": "Requires Update", "version": "0.7", "action": "Update improvement actions and supporting evidence."}, {"id": 15, "standard": 5, "title": "Assessment Results and Rubrics", "owner": "AoL Committee", "year": "2025/2026", "status": "Available", "version": "1.0", "action": "No immediate action required."}, {"id": 16, "standard": 6, "title": "Student Progression and Completion Report", "owner": "Academic Office", "year": "2025/2026", "status": "Available", "version": "1.0", "action": "No immediate action required."}, {"id": 17, "standard": 6, "title": "Graduate Outcome Summary", "owner": "Alumni / Industry Engagement", "year": "2025/2026", "status": "Pending Approval", "version": "0.9", "action": "Complete review and approve latest outcome summary."}, {"id": 18, "standard": 7, "title": "Teaching Evaluation Summary", "owner": "Academic Office", "year": "2025/2026", "status": "Available", "version": "1.0", "action": "No immediate action required."}, {"id": 19, "standard": 7, "title": "Teaching Innovation Evidence", "owner": "Faculty Affairs", "year": "2025/2026", "status": "Requires Update", "version": "0.8", "action": "Add latest teaching innovation activities."}, {"id": 20, "standard": 8, "title": "Publication and Citation Summary", "owner": "Research Unit", "year": "2025/2026", "status": "Available", "version": "1.0", "action": "No immediate action required."}, {"id": 21, "standard": 8, "title": "Research Grants and Consultancy Evidence", "owner": "Research Unit", "year": "2025/2026", "status": "Available", "version": "1.0", "action": "No immediate action required."}, {"id": 22, "standard": 9, "title": "Industry Engagement Portfolio", "owner": "Industry Engagement", "year": "2025/2026", "status": "Available", "version": "1.1", "action": "No immediate action required."}, {"id": 23, "standard": 9, "title": "Internationalisation Evidence", "owner": "International Office", "year": "2025/2026", "status": "Pending Approval", "version": "0.9", "action": "Approve latest internationalisation evidence."}, {"id": 24, "standard": 9, "title": "Societal Impact / SDG Evidence", "owner": "Industry Engagement", "year": "2025/2026", "status": "Missing", "version": "-", "action": "Compile and map societal-impact evidence to relevant initiatives."}];
+let activeStandard = "";
+
+function byId(id) { return document.getElementById(id); }
+
+function counts(list) {
+  return {
+    total: list.length,
+    available: list.filter(function(x) { return x.status === "Available"; }).length,
+    update: list.filter(function(x) { return x.status === "Requires Update"; }).length,
+    pending: list.filter(function(x) { return x.status === "Pending Approval"; }).length,
+    missing: list.filter(function(x) { return x.status === "Missing"; }).length
+  };
+}
+
+function badgeClass(status) {
+  if (status === "Available") return "good";
+  if (status === "Missing") return "bad";
+  return "review";
+}
+
+function currentList() {
+  const q = byId("search").value.toLowerCase().trim();
+  const st = byId("status").value;
+  return E.filter(function(item) {
+    const standardOK = !activeStandard || String(item.standard) === String(activeStandard);
+    const statusOK = !st || item.status === st;
+    const searchOK = !q || Object.keys(item).some(function(k) {
+      return String(item[k] == null ? "" : item[k]).toLowerCase().includes(q);
+    });
+    return standardOK && statusOK && searchOK;
+  });
+}
+
+function openItem(id) {
+  const item = E.find(function(x) { return Number(x.id) === Number(id); });
+  if (!item) return;
+  byId("mtitle").textContent = item.title;
+  byId("mdetail").innerHTML =
+    "<p><b>AACSB Standard:</b> Standard " + item.standard + "</p>" +
+    "<p><b>Owner:</b> " + item.owner + "</p>" +
+    "<p><b>Academic Year:</b> " + item.year + "</p>" +
+    "<p><b>Version:</b> " + item.version + "</p>" +
+    "<p><b>Status:</b> " + item.status + "</p>";
+  byId("mnote").textContent = item.action;
+  byId("modal").classList.add("show");
+}
+
+function render() {
+  const overall = counts(E);
+  byId("total").textContent = overall.total;
+  byId("available").textContent = overall.available;
+  byId("update").textContent = overall.update;
+  byId("pending").textContent = overall.pending;
+  byId("missing").textContent = overall.missing;
+  byId("ready").textContent = overall.total ? Math.round(overall.available / overall.total * 100) + "%" : "0%";
+
+  byId("stdgrid").innerHTML = [1,2,3,4,5,6,7,8,9].map(function(n) {
+    const items = E.filter(function(x) { return Number(x.standard) === n; });
+    const c = counts(items);
+    return '<button class="std ' + (String(activeStandard) === String(n) ? 'active' : '') + '" data-standard="' + n + '">' +
+      '<b>Standard ' + n + '</b><br><small>' + c.available + '/' + c.total + ' available</small></button>';
+  }).join("");
+
+  document.querySelectorAll(".std").forEach(function(button) {
+    button.addEventListener("click", function() {
+      activeStandard = String(activeStandard) === String(button.dataset.standard) ? "" : String(button.dataset.standard);
+      render();
+    });
+  });
+
+  const list = currentList();
+  const c = counts(list);
+  byId("subtitle").textContent = activeStandard ? "Showing Standard " + activeStandard + " evidence" : "Showing all illustrative evidence items";
+  byId("body").innerHTML = list.map(function(item) {
+    return '<tr><td><b style="color:var(--navy)">' + item.title + '</b></td>' +
+      '<td>Standard ' + item.standard + '</td><td>' + item.owner + '</td><td>' + item.year + '</td>' +
+      '<td><span class="badge ' + badgeClass(item.status) + '">' + item.status.toUpperCase() + '</span></td>' +
+      '<td><button class="action" data-id="' + item.id + '">View</button></td></tr>';
+  }).join("");
+
+  document.querySelectorAll(".action").forEach(function(button) {
+    button.addEventListener("click", function() { openItem(button.dataset.id); });
+  });
+
+  const attention = list.filter(function(x) { return x.status !== "Available"; }).slice(0,6);
+  byId("attention").innerHTML = attention.length ? attention.map(function(item) {
+    return '<div class="attention"><b>' + item.title + '</b><p>Standard ' + item.standard + ' · ' + item.status + '<br>Owner: ' + item.owner + '</p></div>';
+  }).join("") : '<div class="attention"><b>No outstanding items</b><p>All evidence in this view is currently marked available.</p></div>';
+
+  byId("insight").textContent =
+    "This view contains " + c.total + " evidence items: " + c.available + " available, " +
+    c.update + " requiring update, " + c.pending + " pending approval and " + c.missing + " missing.";
+}
+
+byId("search").addEventListener("input", render);
+byId("status").addEventListener("change", render);
+byId("clear").addEventListener("click", function() {
+  activeStandard = "";
+  byId("search").value = "";
+  byId("status").value = "";
+  render();
+});
+byId("add").addEventListener("click", function() {
+  alert("Prototype: Add Evidence will allow upload or link, AACSB standard mapping, owner assignment, review date, version and status.");
+});
+byId("close").addEventListener("click", function() { byId("modal").classList.remove("show"); });
+byId("modal").addEventListener("click", function(event) {
+  if (event.target === byId("modal")) byId("modal").classList.remove("show");
+});
+
+render();
+</script>
+</body>
+</html>

@@ -1,0 +1,268 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>MSU CLEAR – Interactive Prototype</title>
+<meta name="description" content="MSU CLEAR demo: Centralised Learning, Evidence &amp; Accreditation Readiness. Explore accreditation dashboards and evidence workflows using sample data.">
+<link rel="stylesheet" href="css/platform.css">
+</head>
+<body>
+<div class="app">
+<aside class="sidebar">
+<div class="brand"><h1>MSU CLEAR</h1><span>Centralised Learning, Evidence &amp; Accreditation Readiness</span></div>
+<div class="nav-title">Overview</div>
+<a class="nav-item active" href="index.html" style="text-decoration:none"><span class="dot"></span> Executive Dashboard</a>
+<div class="nav-title">Accreditation</div>
+<a class="nav-item" href="faculty.html" style="text-decoration:none"><span class="dot"></span> Faculty & Academic</a>
+<a class="nav-item" href="faculty-sufficiency.html" style="text-decoration:none"><span class="dot"></span> Faculty Sufficiency</a>
+<a class="nav-item" href="aol.html" style="text-decoration:none"><span class="dot"></span> AoL & Curriculum</a>
+<a class="nav-item" href="aacsb.html" style="text-decoration:none"><span class="dot"></span> AACSB Readiness</a>
+<a class="nav-item" href="evidence.html" style="text-decoration:none"><span class="dot"></span> Evidence Repository</a>
+<div class="nav-title">Intelligence</div>
+<a class="nav-item" href="research.html" style="text-decoration:none"><span class="dot"></span> Research & Impact</a>
+<a class="nav-item" href="reports.html" style="text-decoration:none"><span class="dot"></span> Reports</a>
+<a class="nav-item" href="ai-assistant.html" style="text-decoration:none"><span class="dot"></span> CLEAR AI</a>
+<div class="nav-title">System</div>
+<a class="nav-item" href="data-centre.html" style="text-decoration:none"><span class="dot"></span> Data Centre</a>
+<a class="nav-item" href="administration.html" style="text-decoration:none"><span class="dot"></span> Administration</a>
+</aside>
+
+<main class="main">
+<header class="topbar">
+<div><h2 id="topTitle">MSU CLEAR Executive Dashboard</h2><p>Management &amp; Science University</p></div>
+<div class="prototype-tag">MSU DEMO · SAMPLE DATA</div>
+</header>
+
+<div class="content">
+<!-- CLEAR FOUNDATION: Dashboard remains on index.html. New modules open as separate HTML files. -->
+
+<section class="page active" id="dashboard">
+<div class="hero">
+<div><h1>Accreditation Intelligence at a Glance</h1><p>This prototype demonstrates how sample faculty data can be consolidated and transformed into management-level intelligence for MSU. The demonstration uses a sample dataset and does not represent actual MSU records.</p></div>
+<div class="hero-data"><strong>Dataset Loaded</strong><span>Dummy Data 1.xlsx · 98 faculty records</span></div>
+</div>
+
+<div class="metrics">
+<div class="metric"><div class="label">Faculty Records</div><div class="value" id="facultyCount">98</div><div class="sub">Records available in sample dataset</div><span class="status">DATA AVAILABLE</span></div>
+<div class="metric"><div class="label">Academic Disciplines</div><div class="value" id="disciplineCount">8</div><div class="sub">Distinct discipline groups detected</div><span class="status">CLASSIFIED</span></div>
+<div class="metric"><div class="label">Highest Degree: PhD</div><div class="value" id="phdPct">100%</div><div class="sub" id="phdSub">98 of 98 records in sample dataset</div><span class="status">COMPLETE</span></div>
+<div class="metric"><div class="label">Master's Teaching</div><div class="value" id="mtCount">81</div><div class="sub">Records marked MT</div><span class="status">82.7% OF FACULTY</span></div>
+<div class="metric"><div class="label">Average Teaching Time</div><div class="value" id="avgTeaching">47</div><div class="sub">Based on sample teaching-time field</div><span class="status">CALCULATED</span></div>
+</div>
+
+<div class="grid2">
+<div class="card">
+<div class="card-header"><div><h3>Faculty Distribution by Discipline</h3><p>Derived directly from sample dataset</p></div><span class="pill">98 FACULTY</span></div>
+<div id="disciplineBars"></div>
+</div>
+
+<div class="card">
+<div class="card-header"><div><h3>Faculty Gender Distribution</h3><p>Current prototype dataset</p></div></div>
+<div class="donut-wrap">
+<div class="donut"><div class="donut-center"><strong id="genderTotal">98</strong><span>FACULTY</span></div></div>
+<div class="legend"><div><span class="legend-dot female"></span><strong id="femaleCount">67</strong> Female</div><div><span class="legend-dot male"></span><strong id="maleCount">31</strong> Male</div><br><div style="color:#6b7280;font-size:11px">Female representation:<br><strong id="femalePct" style="font-size:18px;color:#c51f26">68.4%</strong></div></div>
+</div>
+</div>
+</div>
+
+<div class="grid3">
+<div class="card"><div class="card-header"><div><h3>Academic Rank Structure</h3><p>Based on rank classification in dummy data</p></div></div><div class="quality">
+<div class="quality-row"><span>Highest Faculty Rank</span><strong id="rank1Count">9</strong></div><div class="quality-row"><span>Second Faculty Rank</span><strong id="rank2Count">23</strong></div><div class="quality-row"><span>Third Faculty Rank</span><strong id="rank3Count">66</strong></div>
+</div></div>
+<div class="card"><div class="card-header"><div><h3>Data Quality Monitor</h3><p>Prototype automatic validation</p></div></div><div class="quality">
+<div class="quality-row"><span>Faculty records loaded</span><strong id="loadedCount">98 / 98</strong></div><div class="quality-row"><span>Highest degree available</span><strong id="degreeComplete">98 / 98</strong></div><div class="quality-row"><span>Valid degree year</span><strong id="validYearCount">85 / 98</strong></div><div class="quality-row"><span>Records requiring year review</span><strong class="warning" id="reviewYearCount">13</strong></div>
+</div></div>
+<div class="insight"><h3>CLEAR Data Insight</h3><p>The sample dataset contains complete highest-degree information for all 98 faculty records. However, 13 records do not currently contain a valid numeric highest-degree year and should be reviewed before accreditation calculations that rely on this information.</p><div class="note">Prototype insight generated from demonstration faculty data. This is not an AACSB compliance determination.</div></div>
+</div>
+
+<div class="card" style="margin-bottom:20px">
+<div class="card-header"><div><h3>How CLEAR Uses Sample Data</h3><p>Prototype operating concept — API-ready, but not API-dependent</p></div><span class="pill">PHASE 1</span></div>
+<div class="process">
+<div class="process-box"><strong>1. Existing Data</strong><span>Dummy dataset<br>Existing records<br>Excel / CSV<br>Future system exports</span></div><div class="arrow">→</div>
+<div class="process-box"><strong>2. CLEAR Data Layer</strong><span>Import<br>Validate<br>Clean<br>Map</span></div><div class="arrow">→</div>
+<div class="process-box"><strong>3. Accreditation Engine</strong><span>Rules<br>Classification<br>KPI calculations<br>Readiness logic</span></div><div class="arrow">→</div>
+<div class="process-box"><strong>4. Intelligence</strong><span>Dashboards<br>Drill-downs<br>Exceptions<br>Alerts</span></div><div class="arrow">→</div>
+<div class="process-box"><strong>5. Management Action</strong><span>Identify gaps<br>Prioritise action<br>Generate reports<br>Monitor improvement</span></div>
+</div>
+</div>
+
+<div class="card">
+<div class="card-header"><div><h3>Prototype Faculty Data View</h3><p>Example records based on the demonstration dataset structure</p></div><span class="pill">DRILL-DOWN VIEW</span></div>
+<div class="table-wrap"><table><thead><tr><th>Faculty ID</th><th>Gender</th><th>Designation</th><th>Teaching Time</th><th>MT</th><th>Discipline</th><th>Highest Degree</th><th>Degree Year</th><th>Status</th></tr></thead>
+<tbody id="dashboardFacultyBody">
+</tbody></table></div>
+</div>
+</section>
+
+<section class="page" id="faculty">
+<div class="hero purple"><div><h1>Faculty & Academic Intelligence</h1><p>Explore faculty profiles, academic rank, discipline, teaching load and qualification data using the sample dataset structure.</p></div><div class="hero-data"><strong>98 Faculty</strong><span>Sample faculty registry</span></div></div>
+<div class="grid4">
+<div class="metric"><div class="label">Faculty Records</div><div class="value">98</div><div class="sub">Available in prototype</div></div>
+<div class="metric"><div class="label">Disciplines</div><div class="value">8</div><div class="sub">Current dataset</div></div>
+<div class="metric"><div class="label">PhD Holders</div><div class="value">98</div><div class="sub">100% of sample records</div></div>
+<div class="metric"><div class="label">MT Records</div><div class="value">81</div><div class="sub">Master's Teaching marker</div></div>
+</div>
+<div class="card">
+<div class="card-header"><div><h3>Faculty Registry</h3><p>Searchable prototype view</p></div><input id="facultySearch" class="input" style="max-width:260px" placeholder="Search faculty / discipline"></div>
+<div class="table-wrap"><table id="facultyTable"><thead><tr><th>ID</th><th>Gender</th><th>Designation</th><th>Teaching Time</th><th>Discipline</th><th>Highest Degree</th><th>Degree Year</th><th>Action</th></tr></thead>
+<tbody id="facultyRegistryBody"></tbody></table></div>
+</div>
+</section>
+
+<section class="page" id="sufficiency">
+<div class="hero purple"><div><h1>Faculty Sufficiency</h1><p>Prototype accreditation view combining faculty profile, teaching information and qualification data. Participating / Supporting and SA/PA/SP/IP classifications are shown as illustrative until MSU rules are confirmed.</p></div><div class="hero-data"><strong>Rule Validation Required</strong><span>Discovery-stage configuration</span></div></div>
+<div class="metrics">
+<div class="metric"><div class="label">Faculty Records</div><div class="value">98</div><div class="sub">Sample dataset count</div><span class="status">SAMPLE DATA</span></div>
+<div class="metric"><div class="label">Participating</div><div class="value">88</div><div class="sub">Illustrative demo classification</div><span class="status amber">DEMO</span></div>
+<div class="metric"><div class="label">Supporting</div><div class="value">10</div><div class="sub">Illustrative demo classification</div><span class="status amber">DEMO</span></div>
+<div class="metric"><div class="label">Illustrative Sufficiency</div><div class="value">89.8%</div><div class="sub">Demo only — rule set not validated</div><span class="status amber">DEMO</span></div>
+<div class="metric"><div class="label">Records for Review</div><div class="value">13</div><div class="sub">Degree-year validation issue</div><span class="status red">ATTENTION</span></div>
+</div>
+<div class="grid2 equal">
+<div class="card"><div class="card-header"><div><h3>Qualification Classification</h3><p>Illustrative SA / PA / SP / IP mix</p></div><span class="pill">DEMO DATA</span></div>
+<div class="bar-row"><div class="bar-label">SA</div><div class="bar-track"><div class="bar-fill" style="width:100%"></div></div><div class="bar-value">58</div></div>
+<div class="bar-row"><div class="bar-label">PA</div><div class="bar-track"><div class="bar-fill" style="width:45%"></div></div><div class="bar-value">26</div></div>
+<div class="bar-row"><div class="bar-label">SP</div><div class="bar-track"><div class="bar-fill" style="width:17%"></div></div><div class="bar-value">10</div></div>
+<div class="bar-row"><div class="bar-label">IP</div><div class="bar-track"><div class="bar-fill" style="width:7%"></div></div><div class="bar-value">4</div></div>
+</div>
+<div class="insight"><h3>CLEAR Accreditation Insight</h3><p>Once MSU confirms its approved faculty sufficiency and qualification rules, CLEAR can calculate classifications automatically, identify records affecting sufficiency, and allow drill-down by programme or discipline.</p><div class="note">Current SA/PA/SP/IP and sufficiency values are illustrative for interface demonstration only.</div></div>
+</div>
+</section>
+
+<section class="page" id="aol">
+<div class="hero purple"><div><h1>AoL & Curriculum</h1><p>Assurance of Learning and curriculum mapping prototype. Values shown on this page are illustrative because the sample dataset does not contain AoL records.</p></div><div class="hero-data"><strong>Demo Dataset</strong><span>Illustrative AoL workflow</span></div></div>
+<div class="metrics">
+<div class="metric"><div class="label">Programmes</div><div class="value">12</div><div class="sub">Illustrative</div><span class="status amber">DEMO</span></div>
+<div class="metric"><div class="label">Learning Goals</div><div class="value">36</div><div class="sub">Illustrative</div><span class="status amber">DEMO</span></div>
+<div class="metric"><div class="label">Assessment Complete</div><div class="value">78%</div><div class="sub">Illustrative</div><span class="status amber">DEMO</span></div>
+<div class="metric"><div class="label">Closing the Loop</div><div class="value">67%</div><div class="sub">Illustrative</div><span class="status amber">DEMO</span></div>
+<div class="metric"><div class="label">Items Requiring Action</div><div class="value">8</div><div class="sub">Illustrative</div><span class="status red">ATTENTION</span></div>
+</div>
+<div class="card">
+<div class="card-header"><div><h3>Programme AoL Status</h3><p>Illustrative prototype records</p></div><span class="pill">DEMO DATA</span></div>
+<div class="table-wrap"><table><thead><tr><th>Programme</th><th>Learning Goals</th><th>Assessment</th><th>Closing the Loop</th><th>Status</th><th>Action</th></tr></thead>
+<tbody>
+<tr><td>MBA</td><td>4</td><td>92%</td><td>75%</td><td><span class="badge good">ON TRACK</span></td><td><button class="btn secondary demoAction">View</button></td></tr>
+<tr><td>EMBA</td><td>4</td><td>81%</td><td>68%</td><td><span class="badge review">MONITOR</span></td><td><button class="btn secondary demoAction">View</button></td></tr>
+<tr><td>DBA</td><td>3</td><td>70%</td><td>55%</td><td><span class="badge bad">ACTION</span></td><td><button class="btn secondary demoAction">View</button></td></tr>
+</tbody></table></div>
+</div>
+</section>
+
+<section class="page" id="aacsb">
+<div class="hero purple"><div><h1>AACSB Readiness</h1><p>Standards 1–9 management view. Readiness percentages are illustrative for the prototype and should only become compliance metrics after MSU confirms the applicable rule set, evidence requirements and review methodology.</p></div><div class="hero-data"><strong>82%</strong><span>Illustrative overall readiness</span></div></div>
+<div class="standard-grid">
+<div class="standard-card" data-standard="1"><h4>Standard 1 · Strategic Planning</h4><div class="standard-score">88%</div><div class="mini-progress"><div class="greenbar" style="width:88%"></div></div><span class="badge good">ON TRACK</span></div>
+<div class="standard-card" data-standard="2"><h4>Standard 2 · Resources</h4><div class="standard-score">91%</div><div class="mini-progress"><div class="greenbar" style="width:91%"></div></div><span class="badge good">ON TRACK</span></div>
+<div class="standard-card" data-standard="3"><h4>Standard 3 · Faculty & Staff</h4><div class="standard-score">74%</div><div class="mini-progress"><div class="amberbar" style="width:74%"></div></div><span class="badge review">ATTENTION</span></div>
+<div class="standard-card" data-standard="4"><h4>Standard 4 · Curriculum</h4><div class="standard-score">83%</div><div class="mini-progress"><div class="greenbar" style="width:83%"></div></div><span class="badge good">ON TRACK</span></div>
+<div class="standard-card" data-standard="5"><h4>Standard 5 · Assurance of Learning</h4><div class="standard-score">76%</div><div class="mini-progress"><div class="amberbar" style="width:76%"></div></div><span class="badge review">MONITOR</span></div>
+<div class="standard-card" data-standard="6"><h4>Standard 6 · Learner Progression</h4><div class="standard-score">86%</div><div class="mini-progress"><div class="greenbar" style="width:86%"></div></div><span class="badge good">ON TRACK</span></div>
+<div class="standard-card" data-standard="7"><h4>Standard 7 · Teaching Effectiveness</h4><div class="standard-score">80%</div><div class="mini-progress"><div class="greenbar" style="width:80%"></div></div><span class="badge good">ON TRACK</span></div>
+<div class="standard-card" data-standard="8"><h4>Standard 8 · Impact of Scholarship</h4><div class="standard-score">79%</div><div class="mini-progress"><div class="amberbar" style="width:79%"></div></div><span class="badge review">MONITOR</span></div>
+<div class="standard-card" data-standard="9"><h4>Standard 9 · Engagement & Impact</h4><div class="standard-score">84%</div><div class="mini-progress"><div class="greenbar" style="width:84%"></div></div><span class="badge good">ON TRACK</span></div>
+</div>
+<div class="note">All readiness scores on this screen are illustrative prototype values and are not AACSB compliance determinations.</div>
+</section>
+
+<section class="page" id="evidence">
+<div class="hero purple"><div><h1>Evidence Repository</h1><p>Centralised accreditation evidence with ownership, review status, version tracking and standard mapping. Prototype records are illustrative.</p></div><div class="hero-data"><strong>42 Evidence Items</strong><span>Illustrative repository</span></div></div>
+<div class="grid4">
+<div class="metric"><div class="label">Available</div><div class="value">34</div><span class="status">AVAILABLE</span></div>
+<div class="metric"><div class="label">Require Update</div><div class="value">4</div><span class="status amber">REVIEW</span></div>
+<div class="metric"><div class="label">Missing</div><div class="value">4</div><span class="status red">MISSING</span></div>
+<div class="metric"><div class="label">Mapped Standards</div><div class="value">9</div><span class="status">MAPPED</span></div>
+</div>
+<div class="card">
+<div class="card-header"><div><h3>Evidence Register</h3><p>Illustrative document readiness view</p></div><button class="btn purple" id="uploadEvidence">+ Add Evidence</button></div>
+<div class="table-wrap"><table><thead><tr><th>Evidence</th><th>Standard</th><th>Owner</th><th>Last Review</th><th>Status</th><th>Action</th></tr></thead>
+<tbody>
+<tr><td>Strategic Plan 2026–2030</td><td>1</td><td>Dean's Office</td><td>12 Aug 2026</td><td><span class="badge good">AVAILABLE</span></td><td><button class="btn secondary demoAction">Open</button></td></tr>
+<tr><td>Faculty Sufficiency Summary</td><td>3</td><td>AACSB Unit</td><td>14 Aug 2026</td><td><span class="badge review">UPDATE</span></td><td><button class="btn secondary demoAction">Open</button></td></tr>
+<tr><td>AoL Closing-the-Loop Evidence</td><td>5</td><td>Programme</td><td>—</td><td><span class="badge bad">MISSING</span></td><td><button class="btn secondary demoAction">Resolve</button></td></tr>
+</tbody></table></div>
+</div>
+</section>
+
+<section class="page" id="research">
+<div class="hero purple"><div><h1>Research & Impact</h1><p>Prototype management view for publications, citations, grants, consultancy, industry engagement and internationalisation. Values are illustrative pending source data.</p></div><div class="hero-data"><strong>Future Data Domain</strong><span>Scopus / WoS / ORCID ready</span></div></div>
+<div class="metrics">
+<div class="metric"><div class="label">Publications</div><div class="value">412</div><span class="status amber">DEMO</span></div>
+<div class="metric"><div class="label">Citations</div><div class="value">1,840</div><span class="status amber">DEMO</span></div>
+<div class="metric"><div class="label">Active Grants</div><div class="value">28</div><span class="status amber">DEMO</span></div>
+<div class="metric"><div class="label">Industry Projects</div><div class="value">19</div><span class="status amber">DEMO</span></div>
+<div class="metric"><div class="label">International Links</div><div class="value">14</div><span class="status amber">DEMO</span></div>
+</div>
+<div class="insight"><h3>CLEAR Research Insight</h3><p>When research source access is available, CLEAR can consolidate records and expose gaps, trends and impact indicators without making the entire platform dependent on a live API connection.</p><div class="note">This page uses illustrative values only.</div></div>
+</section>
+
+<section class="page" id="reports">
+<div class="hero purple"><div><h1>Reports</h1><p>Generate accreditation and management reports from data already held in CLEAR. Buttons below simulate the output-generation workflow.</p></div><div class="hero-data"><strong>Report Centre</strong><span>Prototype generation workflow</span></div></div>
+<div class="grid3">
+<div class="card"><div class="card-header"><div><h3>Faculty Sufficiency Report</h3><p>Faculty sufficiency and qualification summary</p></div></div><button class="btn generateReport" data-report="Faculty Sufficiency Report">Generate Report</button></div>
+<div class="card"><div class="card-header"><div><h3>AACSB Readiness Summary</h3><p>Standards 1–9 executive view</p></div></div><button class="btn generateReport" data-report="AACSB Readiness Summary">Generate Report</button></div>
+<div class="card"><div class="card-header"><div><h3>Management Executive Brief</h3><p>Key risks, gaps and recommended actions</p></div></div><button class="btn generateReport" data-report="Management Executive Brief">Generate Report</button></div>
+</div>
+<div id="reportOutput" class="empty">Choose a report above to simulate generation.</div>
+</section>
+
+<section class="page" id="ai">
+<div class="hero purple"><div><h1>CLEAR AI</h1><p>Future AI-ready accreditation assistant. This prototype demonstrates the intended user experience using simulated responses, not live AI decision-making.</p></div><div class="hero-data"><strong>Phase 2</strong><span>AI-enabled accreditation intelligence</span></div></div>
+<div class="split">
+<div class="card">
+<div class="card-header"><div><h3>Ask CLEAR</h3><p>Prototype conversational assistant</p></div><span class="pill">SIMULATED AI</span></div>
+<div class="chat" id="chatBox">
+<div class="message bot">Hello. I can help explain accreditation data, identify gaps and summarise areas requiring attention in this prototype.</div>
+</div>
+<div class="chat-row"><input class="input" id="aiInput" placeholder="e.g. What should management review first?"><button class="btn purple" id="askAI">Ask</button></div>
+</div>
+<div class="insight"><h3>Future AI Functions</h3><p>AI Evidence Finder<br>AI Accreditation Assistant<br>AI Report Generator<br>AI Executive Insights<br>AI KPI Prediction<br>AI Recommendation Engine</p><div class="note">Human oversight, governance and explainability remain required.</div></div>
+</div>
+</section>
+
+<section class="page" id="data">
+<div class="hero purple"><div><h1>Data Centre</h1><p>Phase 1 data ingestion supports existing data, Excel/CSV and system exports. APIs can be introduced later without redesigning the dashboard layer.</p></div><div class="hero-data"><strong>API-ready</strong><span>Not API-dependent</span></div></div>
+<div class="grid3">
+<div class="card"><div class="card-header"><div><h3>Current Prototype Dataset</h3><p>Sample faculty data</p></div></div><div class="quality">
+<div class="quality-row"><span>File</span><strong>Dummy Data 1.xlsx</strong></div><div class="quality-row"><span>Records</span><strong>98</strong></div><div class="quality-row"><span>Validated degree years</span><strong>85</strong></div><div class="quality-row"><span>Require review</span><strong class="warning">13</strong></div>
+</div></div>
+<div class="card"><div class="card-header"><div><h3>Import Data</h3><p>Prototype import workflow</p></div></div><input type="file" id="fileInput" class="input"><button class="btn" style="margin-top:12px" id="simulateImport">Simulate Import</button><div id="importStatus" class="note" style="display:none"></div></div>
+<div class="card"><div class="card-header"><div><h3>Future Connections</h3><p>Subject to access and approval</p></div></div><div class="quality">
+<div class="quality-row"><span>Faculty / HR system</span><span class="badge review">FUTURE</span></div><div class="quality-row"><span>Student information system</span><span class="badge review">FUTURE</span></div><div class="quality-row"><span>Scopus / WoS</span><span class="badge review">FUTURE</span></div><div class="quality-row"><span>ORCID</span><span class="badge review">FUTURE</span></div>
+</div></div>
+</div>
+</section>
+
+<section class="page" id="admin">
+<div class="hero purple"><div><h1>Administration</h1><p>Prototype role-based access, system settings and governance controls.</p></div><div class="hero-data"><strong>RBAC Ready</strong><span>Prototype administration</span></div></div>
+<div class="grid2 equal">
+<div class="card">
+<div class="card-header"><div><h3>Create User</h3><p>Prototype form</p></div></div>
+<div class="form-row"><div class="form-group"><label>Name</label><input class="input" id="adminName" placeholder="User name"></div><div class="form-group"><label>Role</label><select class="select" id="adminRole"><option>Dean</option><option>AACSB Unit</option><option>Programme Coordinator</option><option>Faculty</option><option>Administrator</option></select></div><div class="form-group"><label>Status</label><select class="select"><option>Active</option><option>Inactive</option></select></div></div>
+<button class="btn" id="createUser">Create Prototype User</button>
+</div>
+<div class="card">
+<div class="card-header"><div><h3>System Controls</h3><p>Illustrative governance settings</p></div></div>
+<div class="quality"><div class="quality-row"><span>Role-Based Access Control</span><span class="badge good">ENABLED</span></div><div class="quality-row"><span>Audit Logging</span><span class="badge good">ENABLED</span></div><div class="quality-row"><span>SSO</span><span class="badge review">MSU APPROVAL</span></div><div class="quality-row"><span>API Gateway</span><span class="badge review">FUTURE</span></div></div>
+</div>
+</div>
+</section>
+
+</div>
+</main>
+</div>
+
+<div class="modal-backdrop" id="modalBackdrop">
+<div class="modal">
+<h3 id="modalTitle">Details</h3>
+<p id="modalBody"></p>
+<div class="modal-actions"><button class="btn secondary" id="closeModal">Close</button></div>
+</div>
+</div>
+<div class="toast" id="toast"></div>
+
+<script src="data/faculty-data.js"></script>
+<script src="js/platform.js"></script>
+</body>
+</html>

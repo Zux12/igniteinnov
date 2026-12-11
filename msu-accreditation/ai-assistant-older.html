@@ -1,0 +1,134 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1.0">
+<title>MSU CLEAR – AI Assistant</title>
+<meta name="description" content="Earlier MSU CLEAR AI assistant demonstration using simulated responses and illustrative accreditation analytics.">
+<link rel="stylesheet" href="css/platform.css">
+<style>
+.nav-item{text-decoration:none}
+.ai-layout{display:grid;grid-template-columns:1.35fr .65fr;gap:20px}
+.chat-card{background:#fff;border:1px solid var(--border);border-radius:14px;padding:20px}
+.chatbox{height:430px;overflow:auto;display:flex;flex-direction:column;gap:10px;padding:5px 4px 10px}
+.msg{max-width:84%;padding:12px 14px;border-radius:13px;font-size:12px;line-height:1.55}
+.msg.bot{align-self:flex-start;background:#fff0f1;color:#971a21}
+.msg.user{align-self:flex-end;background:#f1f1f1;color:var(--navy)}
+.askrow{display:flex;gap:8px;margin-top:10px}
+.input{flex:1;border:1px solid var(--border);border-radius:8px;padding:11px;background:#fff}
+.btn{border:0;background:var(--navy);color:#fff;padding:9px 13px;border-radius:8px;cursor:pointer}
+.btn.purple{background:var(--purple)}
+.prompt-grid{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-bottom:14px}
+.prompt{border:1px solid var(--border);background:#fff;border-radius:9px;padding:10px;text-align:left;cursor:pointer;color:var(--navy);font-size:11px}
+.prompt:hover{border-color:var(--purple);background:#fff5f5}
+.cap{padding:12px;border:1px solid var(--border);border-radius:10px;margin-bottom:9px}
+.cap b{display:block;color:var(--navy);font-size:12px;margin-bottom:4px}.cap p{font-size:10px;color:var(--muted);line-height:1.45}
+.source-box{background:#fafafa;border:1px solid var(--border);border-radius:10px;padding:12px;margin-bottom:9px}
+.source-box b{font-size:11px;color:var(--navy)}.source-box p{font-size:10px;color:var(--muted);margin-top:4px}
+@media(max-width:1100px){.ai-layout{grid-template-columns:1fr}.prompt-grid{grid-template-columns:1fr}}
+</style>
+</head>
+<body>
+<div class="app">
+<aside class="sidebar">
+<div class="brand"><h1>MSU CLEAR</h1><span>Centralised Learning, Evidence &amp; Accreditation Readiness</span></div>
+<div class="nav-title">Overview</div>
+<a class="nav-item" href="index.html"><span class="dot"></span> Executive Dashboard</a>
+<div class="nav-title">Accreditation</div>
+<a class="nav-item" href="faculty.html"><span class="dot"></span> Faculty & Academic</a>
+<a class="nav-item" href="faculty-sufficiency.html"><span class="dot"></span> Faculty Sufficiency</a>
+<a class="nav-item" href="aol.html"><span class="dot"></span> AoL & Curriculum</a>
+<a class="nav-item" href="aacsb.html"><span class="dot"></span> AACSB Readiness</a>
+<a class="nav-item" href="evidence.html"><span class="dot"></span> Evidence Repository</a>
+<div class="nav-title">Intelligence</div>
+<a class="nav-item" href="research.html"><span class="dot"></span> Research & Impact</a>
+<a class="nav-item" href="reports.html"><span class="dot"></span> Reports</a>
+<a class="nav-item active" href="ai-assistant.html"><span class="dot"></span> CLEAR AI</a>
+<div class="nav-title">System</div>
+<a class="nav-item" href="data-centre.html"><span class="dot"></span> Data Centre</a>
+<a class="nav-item" href="administration.html"><span class="dot"></span> Administration</a>
+</aside>
+
+<main class="main">
+<header class="topbar">
+<div><h2>MSU CLEAR AI</h2><p>Accreditation Assistant · Evidence Finder · Executive Insights</p></div>
+<div class="prototype-tag">MSU DEMO · SAMPLE DATA</div>
+</header>
+
+<div class="content">
+<section class="hero purple"><div><h1>CLEAR AI Accreditation Command Centre</h1><p>Predictive accreditation intelligence combining forecasting, risk analytics, critical-path monitoring, scenario simulation, early warnings and conversational explanation.</p></div><div class="hero-data"><strong>AI ANALYTICS</strong><span>Illustrative predictive model</span></div></section>
+<div class="metrics">
+<div class="metric"><div class="label">Current Evidence Readiness</div><div class="value">63%</div><div class="sub">15 of 24 illustrative items</div></div>
+<div class="metric"><div class="label">Forecast at Target</div><div class="value">78%</div><div class="sub">Current closure trajectory</div></div>
+<div class="metric"><div class="label">Critical Risks</div><div class="value">3</div><div class="sub">High-priority areas</div></div>
+<div class="metric"><div class="label">Actions Required</div><div class="value">9</div><div class="sub">Evidence attention items</div></div>
+<div class="metric"><div class="label">Latest Safe Intervention</div><div class="value" style="font-size:20px">03 NOV</div><div class="sub">Illustrative point of no return</div></div>
+</div>
+<div class="grid2">
+<div class="card"><div class="card-header"><div><h3>AI Readiness Trajectory</h3><p>Required trajectory vs current forecast vs accelerated intervention</p></div><span class="pill">FORECAST</span></div>
+<div style="height:250px;border-left:1px solid var(--border);border-bottom:1px solid var(--border);background:repeating-linear-gradient(to bottom,#fff 0,#fff 48px,#efefef 49px)"><svg viewBox="0 0 600 240" preserveAspectRatio="none" style="width:100%;height:100%"><polyline points="0,190 120,165 240,132 360,95 480,55 600,20" fill="none" stroke="#171717" stroke-width="4"/><polyline points="0,190 120,170 240,150 360,130 480,110 600,90" fill="none" stroke="#c51f26" stroke-width="4"/><polyline points="0,190 120,152 240,116 360,82 480,50 600,28" fill="none" stroke="#15966c" stroke-width="3" stroke-dasharray="8 6"/></svg></div>
+<div style="display:flex;justify-content:space-between;font-size:9px;color:var(--muted);margin-top:5px"><span>23 Aug</span><span>Sep</span><span>Oct</span><span>Nov</span><span>Early Dec</span><span>15 Dec</span></div>
+<div class="note">Illustrative forecast. Production forecasting requires confirmed dates, task durations, closure history and validated rules.</div></div>
+<div class="card"><div class="card-header"><div><h3>Predictive Risk by Standard</h3><p>Illustrative risk of readiness delay</p></div><span class="pill">RISK RADAR</span></div><div id="riskRows"></div></div>
+</div>
+<div class="grid2">
+<div class="card"><div class="card-header"><div><h3>Critical Accreditation Timeline</h3><p>Milestones and latest safe intervention point</p></div></div><div id="timeline"></div></div>
+<div class="card"><div class="card-header"><div><h3>AI Early Warning Centre</h3><p>Management alerts</p></div></div><div id="warnings"></div></div>
+</div>
+<div class="card" style="margin-bottom:20px"><div class="card-header"><div><h3>AI Scenario Simulator</h3><p>Model how resolving priority actions changes the target-date forecast</p></div><span class="pill">WHAT-IF</span></div>
+<div class="grid2 equal"><div>
+<div class="quality-row"><span>Resolve faculty exceptions</span><strong id="fv">0 / 13</strong></div><input id="fs" type="range" min="0" max="13" value="0" style="width:100%">
+<div class="quality-row"><span>Complete missing evidence</span><strong id="mv">0 / 2</strong></div><input id="ms" type="range" min="0" max="2" value="0" style="width:100%">
+<div class="quality-row"><span>Approve pending evidence</span><strong id="pv">0 / 3</strong></div><input id="ps" type="range" min="0" max="3" value="0" style="width:100%">
+<div class="quality-row"><span>Update outdated evidence</span><strong id="uv">0 / 4</strong></div><input id="us" type="range" min="0" max="4" value="0" style="width:100%"></div>
+<div class="insight" style="text-align:center"><h3>Simulated Target-Date Readiness</h3><div id="sf" style="font-size:46px;font-weight:800;color:var(--purple);margin:12px">78%</div><p id="sd">Current-pace forecast</p><div class="note" id="st">Move the sliders to test intervention scenarios.</div></div></div></div>
+<div class="grid2">
+<div class="card"><div class="card-header"><div><h3>AI Priority Queue</h3><p>Recommended intervention sequence</p></div></div><div id="priorities"></div></div>
+<div class="card"><div class="card-header"><div><h3>AI Activity Stream</h3><p>Simulated continuous analysis</p></div></div><div id="activity"></div></div>
+</div>
+<div class="split">
+<div class="card"><div class="card-header"><div><h3>Ask CLEAR</h3><p>Ask the AI to explain the analytics</p></div><span class="pill">OFFLINE SIMULATION</span></div><div class="chat" id="chat"><div class="message bot">I can explain risks, timelines, evidence gaps, faculty exceptions, scenarios and management priorities.</div></div><div class="chat-row"><input class="input" id="input" placeholder="Why is Standard 9 high risk?"><button class="btn purple" id="ask">Ask</button></div></div>
+<div class="card"><div class="card-header"><div><h3>Suggested Questions</h3><p>Try these during the presentation</p></div></div><div id="prompts"></div></div>
+</div>
+</div></div>
+</main>
+</div>
+
+<script src="data/faculty-data.js"></script>
+<script>
+const risks=[["S1",24],["S2",48],["S3",55],["S4",12],["S5",39],["S6",47],["S7",45],["S8",10],["S9",76]];
+riskRows.innerHTML=risks.map(r=>'<div class="bar-row"><div class="bar-label">'+r[0]+'</div><div class="bar-track"><div class="bar-fill" style="width:'+r[1]+'%"></div></div><div class="bar-value">'+r[1]+'%</div></div>').join("");
+timeline.innerHTML=[
+["23 Aug 2026","Current analysis","Baseline faculty and evidence position established."],
+["15 Sep 2026","Faculty data validation","Resolve data exceptions and confirm classification rules."],
+["15 Oct 2026","Evidence completion window","Priority missing and outdated evidence substantially closed."],
+["03 Nov 2026","LATEST SAFE INTERVENTION","After this illustrative threshold, preparation, review, approval and buffer become compressed."],
+["20 Nov 2026","Internal review","Management review of remaining gaps."],
+["05 Dec 2026","Final readiness review","Final internal verification."],
+["15 Dec 2026","Illustrative target","Target used by the prototype forecast."]
+].map(x=>'<div class="quality-row"><span><b>'+x[0]+' · '+x[1]+'</b><br><small style="color:var(--muted)">'+x[2]+'</small></span></div>').join("");
+warnings.innerHTML=[
+["CRITICAL","Standard 9 closure risk","One evidence item missing and one pending approval."],
+["WARNING","Faculty data exceptions","13 records require degree-year review."],
+["WARNING","Approval bottleneck","3 illustrative evidence items remain pending approval."],
+["WATCH","AoL Closing-the-Loop","DBA is below the illustrative programme trajectory."]
+].map(x=>'<div class="note" style="margin-top:8px"><b>'+x[0]+' · '+x[1]+'</b><br>'+x[2]+'</div>').join("");
+priorities.innerHTML=[
+["PRIORITY 01","Resolve faculty data exceptions","Validate 13 degree-year records before activating qualification rules."],
+["PRIORITY 02","Close Standard 9 evidence gap","Compile societal-impact evidence and progress internationalisation approval."],
+["PRIORITY 03","Confirm accreditation classification rules","Validate Participating/Supporting and SA/PA/SP/IP methodology."],
+["PRIORITY 04","Close outdated evidence","Update four illustrative evidence items before internal review."]
+].map(x=>'<div class="quality-row"><span><b>'+x[0]+' · '+x[1]+'</b><br><small style="color:var(--muted)">'+x[2]+'</small></span></div>').join("");
+activity.innerHTML=[
+["14:32","Evidence readiness recalculated: 63%."],["14:30","Standard 9 remains highest evidence-risk area."],["14:28","Faculty dataset checked: 13 exceptions remain."],["14:25","24 accreditation evidence items analysed."],["14:21","Forecast model refreshed against illustrative 15 Dec target."]
+].map(x=>'<div class="quality-row"><span><b>'+x[0]+'</b> · '+x[1]+'</span></div>').join("");
+function scenario(){let f=+fs.value,m=+ms.value,p=+ps.value,u=+us.value;fv.textContent=f+" / 13";mv.textContent=m+" / 2";pv.textContent=p+" / 3";uv.textContent=u+" / 4";let score=Math.min(93,Math.round(78+(f/13)*3+(m/2)*5+(p/3)*3+(u/4)*4));sf.textContent=score+"%";sd.textContent=score===78?"Current-pace forecast":"+"+(score-78)+" points vs current pace";st.textContent=score>=90?"Accelerated intervention materially improves the projected readiness position.":score>=84?"The scenario improves readiness, but some risk remains.":"Further intervention is required to materially change the target-date outlook."}
+["fs","ms","ps","us"].forEach(id=>document.getElementById(id).addEventListener("input",scenario));
+const questions=["Why is Standard 9 high risk?","What happens if we wait until November?","Which action gives the biggest improvement?","What should the Dean focus on this week?","Explain the latest safe intervention date."];
+prompts.innerHTML=questions.map(q=>'<button class="btn secondary" style="display:block;width:100%;margin-bottom:8px;text-align:left" data-q="'+q+'">'+q+'</button>').join("");
+function answer(q){q=q.toLowerCase();if(q.includes("standard 9"))return "Standard 9 is high risk because only one of three illustrative evidence items is available; one is pending approval and one is missing. That creates completion and approval dependencies.";if(q.includes("november")||q.includes("safe intervention"))return "The illustrative latest safe intervention date is 3 November. It works backward from the target date and reserves time for preparation, internal review, approval and management buffer. Waiting beyond it compresses the critical path.";if(q.includes("biggest improvement"))return "Completing missing evidence has the strongest direct effect in this simulator, followed by updating outdated evidence. Faculty-data correction remains essential because it enables trustworthy downstream classification.";if(q.includes("dean")||q.includes("this week"))return "Management should assign owners to missing evidence, unblock pending approvals, begin validation of the 13 faculty exceptions, and confirm the formal faculty-classification methodology.";return "CLEAR AI would combine evidence status, task duration, deadlines, data exceptions and historical closure velocity to explain the risk and recommend the next action. This offline demo uses controlled illustrative analytics."}
+function send(q){if(!q.trim())return;let u=document.createElement("div"),b=document.createElement("div");u.className="message user";u.textContent=q;b.className="message bot";b.textContent=answer(q);chat.appendChild(u);chat.appendChild(b);chat.scrollTop=chat.scrollHeight}
+ask.onclick=()=>{send(input.value);input.value=""};input.addEventListener("keydown",e=>{if(e.key==="Enter")ask.click()});document.querySelectorAll("[data-q]").forEach(b=>b.onclick=()=>send(b.dataset.q));
+</script>
+</body>
+</html>

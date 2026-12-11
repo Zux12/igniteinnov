@@ -1,0 +1,75 @@
+<!doctype html>
+<html lang="ms">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <meta name="theme-color" content="#142a4b">
+  <meta name="robots" content="noindex">
+  <title>Semakan tuntutan · Portal Pelajar UMS · Demo</title>
+  <meta name="description" content="Prototaip semakan tuntutan aktiviti pelajar dengan dokumen dan resit contoh.">
+  <link rel="stylesheet" href="./portal.css">
+  <script src="./portal.js" defer></script>
+</head>
+<body>
+<a class="skip" href="#utama">Langkau ke kandungan</a>
+<div class="layout">
+  <aside class="rail" aria-label="Navigasi portal">
+    <div class="brand"><img src="./assets/ums.png" width="285" height="93" alt="Universiti Malaysia Sabah"></div>
+    <div class="rail-body">
+      <div class="rail-heading">RUANG PELAJAR</div>
+      <a class="nav-link selected" href="#utama" aria-current="page"><i data-i="grid"></i>Tuntutan saya</a>
+      <button class="nav-link" data-action="reason"><i data-i="info"></i>Mengenai demo</button>
+      <div class="rail-rule"></div>
+      <div class="rail-heading">RUJUKAN JHEP</div>
+      <a class="nav-link" data-ref="manual"><i data-i="book"></i>Panduan JHEP<i class="out" data-i="external"></i></a>
+      <a class="nav-link" data-ref="check"><i data-i="list"></i>Senarai semak<i class="out" data-i="external"></i></a>
+    </div>
+    <div class="rail-bottom"><button class="nav-link reset" data-action="reset"><i data-i="reset"></i>Ulang demo</button><div class="role"><span class="avatar"><i data-i="user"></i></span><div><strong>Paparan pelajar</strong><small>Akaun demonstrasi</small></div></div></div>
+  </aside>
+  <div class="workspace">
+    <header class="topbar">
+      <div class="crumb"><i data-i="home"></i><span>Portal pelajar</span><span class="slash">/</span><b>Tuntutan saya</b></div>
+      <img class="mobile-brand" src="./assets/ums.png" width="285" height="93" alt="Universiti Malaysia Sabah">
+      <span class="demo-label"><i data-i="flask"></i>Prototaip demonstrasi</span>
+    </header>
+    <main id="utama" tabindex="-1">
+      <div class="intro"><div><h1>Semakan tuntutan</h1><p>Semak dokumen dan amaun sebelum serahan ke JHEP.</p></div>
+      <button class="why" data-action="reason"><i data-i="info"></i>Mengapa sistem ini dicadangkan?</button></div>
+      <div class="mobile-tools"><a data-ref="manual"><i data-i="book"></i>Panduan JHEP</a><a data-ref="check"><i data-i="list"></i>Senarai semak</a><button data-action="reset"><i data-i="reset"></i>Ulang demo</button></div>
+      <section class="hero" aria-labelledby="program">
+        <div class="hero-art"><img src="./assets/semakan-pelajar.webp" alt="" width="761" height="505"></div>
+        <div class="hero-text"><div class="hero-kicker"><span></span>TUNTUTAN CONTOH</div><h2 id="program">Program Khidmat Komuniti</h2><div class="hero-meta"><span><i data-i="calendar"></i>18 November 2026</span><span><i data-i="folder"></i>TAP-2026-014</span></div></div>
+      </section>
+      <div class="metrics" aria-label="Ringkasan amaun tuntutan">
+        <article class="metric"><div class="metric-top"><span>Amaun borang</span><span class="metric-icon"><i data-i="file"></i></span></div><div class="money"><span>RM</span><strong>150.00</strong></div></article>
+        <article class="metric"><div class="metric-top"><span>Jumlah resit</span><span class="metric-icon"><i data-i="receipt"></i></span></div><div class="money"><span>RM</span><strong id="total">120.00</strong></div></article>
+        <article class="metric difference" id="diff-card"><div class="metric-top"><span>Perbezaan</span><span class="metric-icon" id="diff-icon"><i data-i="scale"></i></span></div><div class="money"><span>RM</span><strong id="diff">30.00</strong></div></article>
+      </div>
+      <div class="panels">
+        <section class="card documents" aria-labelledby="doc-title">
+          <div class="card-heading"><div><span class="section-kicker">DOKUMEN</span><h2 id="doc-title">Dokumen tuntutan</h2></div><i class="heading-icon" data-i="folder"></i></div>
+          <div class="tabs" role="tablist" aria-label="Jenis dokumen">
+            <button type="button" id="tab-resit" role="tab" aria-selected="true" aria-controls="panel-resit">Resit <span id="count">2</span></button>
+            <button type="button" id="tab-lampiran" role="tab" aria-selected="false" aria-controls="panel-lampiran" tabindex="-1">Lampiran <span>4</span></button>
+          </div>
+          <div id="panel-resit" role="tabpanel" aria-labelledby="tab-resit"><ul class="doc-list" id="receipts"></ul></div>
+          <div id="panel-lampiran" role="tabpanel" aria-labelledby="tab-lampiran" hidden><ul class="doc-list" id="attachments"></ul></div>
+        </section>
+        <section class="card review" aria-labelledby="result-title">
+          <div class="card-heading"><div><span class="section-kicker">SEMAKAN AWAL</span><h2 id="result-title">Keputusan semakan</h2></div></div>
+          <div id="outcome"></div>
+        </section>
+      </div>
+      <footer>Prototaip untuk Universiti Malaysia Sabah <span>·</span> Semua dokumen ialah contoh.</footer>
+      <p id="announce" class="sr" role="status" aria-live="polite"></p>
+    </main>
+  </div>
+</div>
+<dialog id="detail" aria-labelledby="modal-title">
+  <div class="modal-bar"><span id="modal-kicker" class="section-kicker"></span><button class="close" type="button" aria-label="Tutup" data-action="close"><i data-i="x"></i></button></div>
+  <div id="modal-content"></div>
+</dialog>
+<div id="print-area" aria-hidden="true"></div>
+<noscript>Aktifkan JavaScript untuk mencuba semakan tuntutan ini.</noscript>
+</body>
+</html>

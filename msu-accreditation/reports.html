@@ -1,0 +1,208 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1.0">
+<title>MSU CLEAR – Reports</title>
+<meta name="description" content="MSU CLEAR reporting demo. Generate on-screen accreditation and management report previews from sample and illustrative data.">
+<link rel="stylesheet" href="css/platform.css">
+<style>
+.nav-item{text-decoration:none}
+.report-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:15px;margin-bottom:20px}
+.report-card{background:#fff;border:1px solid var(--border);border-radius:14px;padding:18px}
+.report-card h3{color:var(--navy);font-size:15px;margin-bottom:6px}
+.report-card p{font-size:11px;color:var(--muted);line-height:1.5;min-height:48px}
+.report-actions{display:flex;gap:8px;margin-top:14px;flex-wrap:wrap}
+.btn{border:0;background:var(--navy);color:#fff;padding:9px 12px;border-radius:8px;cursor:pointer;font-size:12px}
+.btn.secondary{background:#fff;color:var(--navy);border:1px solid var(--border)}
+.btn.purple{background:var(--purple)}
+.output{background:#fff;border:1px solid var(--border);border-radius:14px;padding:22px;min-height:260px}
+.output h2{color:var(--navy);font-size:19px;margin-bottom:8px}
+.output h3{color:var(--navy);font-size:14px;margin:18px 0 8px}
+.output p,.output li{font-size:12px;line-height:1.6;color:#4b5563}
+.output ul{padding-left:20px}
+.summary-strip{display:grid;grid-template-columns:repeat(4,1fr);gap:12px;margin:16px 0}
+.summary-box{background:#fafafa;border:1px solid var(--border);border-radius:10px;padding:12px}
+.summary-box small{display:block;color:var(--muted);margin-bottom:4px}.summary-box strong{font-size:20px;color:var(--navy)}
+.empty-state{padding:40px;text-align:center;color:var(--muted)}
+.meta-row{font-size:10px;color:var(--muted);margin-top:8px}
+@media(max-width:1100px){.report-grid{grid-template-columns:1fr}.summary-strip{grid-template-columns:repeat(2,1fr)}}
+</style>
+</head>
+<body>
+<div class="app">
+<aside class="sidebar">
+<div class="brand"><h1>MSU CLEAR</h1><span>Centralised Learning, Evidence &amp; Accreditation Readiness</span></div>
+<div class="nav-title">Overview</div>
+<a class="nav-item" href="index.html"><span class="dot"></span> Executive Dashboard</a>
+<div class="nav-title">Accreditation</div>
+<a class="nav-item" href="faculty.html"><span class="dot"></span> Faculty & Academic</a>
+<a class="nav-item" href="faculty-sufficiency.html"><span class="dot"></span> Faculty Sufficiency</a>
+<a class="nav-item" href="aol.html"><span class="dot"></span> AoL & Curriculum</a>
+<a class="nav-item" href="aacsb.html"><span class="dot"></span> AACSB Readiness</a>
+<a class="nav-item" href="evidence.html"><span class="dot"></span> Evidence Repository</a>
+<div class="nav-title">Intelligence</div>
+<a class="nav-item" href="research.html"><span class="dot"></span> Research & Impact</a>
+<a class="nav-item active" href="reports.html"><span class="dot"></span> Reports</a>
+<a class="nav-item" href="ai-assistant.html"><span class="dot"></span> CLEAR AI</a>
+<div class="nav-title">System</div>
+<a class="nav-item" href="data-centre.html"><span class="dot"></span> Data Centre</a>
+<a class="nav-item" href="administration.html"><span class="dot"></span> Administration</a>
+</aside>
+
+<main class="main">
+<header class="topbar">
+<div><h2>MSU CLEAR Reports</h2><p>Accreditation Reports · Executive Briefs · Evidence Summaries</p></div>
+<div class="prototype-tag">MSU DEMO · SAMPLE DATA</div>
+</header>
+
+<div class="content">
+<section class="hero purple">
+<div><h1>Accreditation & Management Report Centre</h1>
+<p>CLEAR can transform governed accreditation data into structured reports for management, AACSB preparation and internal review. This prototype generates on-screen report previews from the current demo dataset.</p></div>
+<div class="hero-data"><strong>REPORT CENTRE</strong><span>Prototype generation workflow</span></div>
+</section>
+
+<div class="report-grid">
+<div class="report-card">
+<h3>Faculty Sufficiency Preparation Report</h3>
+<p>Summarises the 98-record faculty dataset, qualification completeness, teaching indicators and records requiring review.</p>
+<div class="report-actions"><button class="btn generate" data-report="faculty">Generate</button><button class="btn secondary open" data-target="faculty-sufficiency.html">Open Module</button></div>
+</div>
+
+<div class="report-card">
+<h3>AACSB Evidence Readiness Summary</h3>
+<p>Summarises evidence availability across Standards 1–9 and highlights items requiring update, approval or completion.</p>
+<div class="report-actions"><button class="btn generate" data-report="aacsb">Generate</button><button class="btn secondary open" data-target="aacsb.html">Open Module</button></div>
+</div>
+
+<div class="report-card">
+<h3>Management Executive Brief</h3>
+<p>Combines faculty-data quality, evidence readiness and AoL prototype risks into one concise management-facing brief.</p>
+<div class="report-actions"><button class="btn purple generate" data-report="executive">Generate</button></div>
+</div>
+
+<div class="report-card">
+<h3>Evidence Gap Report</h3>
+<p>Lists missing, outdated and pending accreditation evidence and indicates where management attention is required.</p>
+<div class="report-actions"><button class="btn generate" data-report="evidence">Generate</button><button class="btn secondary open" data-target="evidence.html">Open Repository</button></div>
+</div>
+
+<div class="report-card">
+<h3>AoL & Closing-the-Loop Summary</h3>
+<p>Provides an illustrative programme-level AoL summary showing learning-goal attainment and improvement actions.</p>
+<div class="report-actions"><button class="btn generate" data-report="aol">Generate</button><button class="btn secondary open" data-target="aol.html">Open Module</button></div>
+</div>
+
+<div class="report-card">
+<h3>Data Quality Exception Report</h3>
+<p>Highlights source-data issues that should be corrected before accreditation rules and classifications are applied.</p>
+<div class="report-actions"><button class="btn generate" data-report="quality">Generate</button></div>
+</div>
+</div>
+
+<div class="output" id="output">
+<div class="empty-state">
+<h3 style="color:var(--navy);margin-bottom:8px">No report selected</h3>
+<p>Select a report above to generate a prototype preview.</p>
+</div>
+</div>
+
+</div>
+</main>
+</div>
+
+<script src="data/faculty-data.js"></script>
+<script>
+const FACULTY = Array.isArray(window.SURIA_FACULTY_DATA) ? window.SURIA_FACULTY_DATA : [];
+
+function validYear(r){
+  return r.degreeYear !== null && r.degreeYear !== "" && Number.isFinite(Number(r.degreeYear));
+}
+function facultyStats(){
+  const total=FACULTY.length;
+  const phd=FACULTY.filter(r=>String(r.highestDegree||"").trim().toLowerCase()==="phd").length;
+  const mt=FACULTY.filter(r=>String(r.mastersTeaching||"").trim()==="MT").length;
+  const valid=FACULTY.filter(validYear).length;
+  return {total,phd,mt,valid,review:total-valid};
+}
+const evidence = {
+  total:24, available:15, update:4, pending:3, missing:2
+};
+function wrap(title,subtitle,body){
+  document.getElementById("output").innerHTML =
+    '<h2>'+title+'</h2><p>'+subtitle+'</p><div class="meta-row">Generated by MSU CLEAR · Demonstration data only</div>'+body;
+}
+function summaryBoxes(items){
+  return '<div class="summary-strip">'+items.map(x=>'<div class="summary-box"><small>'+x[0]+'</small><strong>'+x[1]+'</strong></div>').join("")+'</div>';
+}
+function generate(type){
+  const f=facultyStats();
+
+  if(type==="faculty"){
+    wrap(
+      "Faculty Sufficiency Preparation Report",
+      "Summary calculated from the complete demonstration faculty dataset.",
+      summaryBoxes([["Faculty Records",f.total],["PhD Records",f.phd],["MT Records",f.mt],["Degree-Year Review",f.review]])+
+      "<h3>Key Findings</h3><ul><li>"+f.phd+" of "+f.total+" faculty records show PhD as the highest degree.</li><li>"+f.mt+" records are marked for Master's Teaching.</li><li>"+f.valid+" records contain a valid numeric degree year.</li><li>"+f.review+" records require degree-year review before rule-based accreditation classification.</li></ul>"+
+      '<div class="note">Participating / Supporting and SA / PA / SP / IP classifications are intentionally excluded until MSU confirms the approved methodology.</div>'
+    );
+  }
+
+  if(type==="aacsb"){
+    const pct=Math.round(evidence.available/evidence.total*100);
+    wrap(
+      "AACSB Evidence Readiness Summary",
+      "Illustrative evidence-availability view across Standards 1–9.",
+      summaryBoxes([["Evidence Items",evidence.total],["Available",evidence.available],["Attention Items",evidence.total-evidence.available],["Evidence Readiness",pct+"%"]])+
+      '<h3>Interpretation</h3><p>The prototype currently marks '+evidence.available+' of '+evidence.total+' illustrative evidence items as available. The remaining '+(evidence.total-evidence.available)+' items require update, approval or completion.</p>'+
+      '<div class="note">Evidence readiness is not an AACSB compliance score.</div>'
+    );
+  }
+
+  if(type==="executive"){
+    const pct=Math.round(evidence.available/evidence.total*100);
+    wrap(
+      "Management Executive Brief",
+      "Concise cross-module overview for management discussion.",
+      summaryBoxes([["Faculty Data",f.total+" records"],["Data Exceptions",f.review],["Evidence Readiness",pct+"%"],["Evidence Gaps",evidence.total-evidence.available]])+
+      '<h3>Management Attention</h3><ul><li>Validate '+f.review+' faculty degree-year records before formal classification rules are activated.</li><li>Confirm MSU-approved Participating / Supporting and SA / PA / SP / IP methodology.</li><li>Resolve '+evidence.missing+' missing illustrative evidence items and progress '+evidence.pending+' items awaiting approval.</li><li>Confirm official AoL learning goals, measures, thresholds and Closing-the-Loop records before production deployment.</li></ul>'+
+      '<h3>Recommended Next Step</h3><p>Use discovery to validate accreditation rules, evidence inventory and authoritative data sources. CLEAR can then convert the prototype logic into production calculations and controlled reporting.</p>'
+    );
+  }
+
+  if(type==="evidence"){
+    wrap(
+      "Evidence Gap Report",
+      "Illustrative accreditation evidence exceptions requiring follow-up.",
+      summaryBoxes([["Requires Update",evidence.update],["Pending Approval",evidence.pending],["Missing",evidence.missing],["Total Attention",evidence.update+evidence.pending+evidence.missing]])+
+      '<h3>Current Prototype Gaps</h3><ul><li>Faculty Sufficiency and Qualification Summary — Requires Update</li><li>Professional Engagement Supporting Evidence — Missing</li><li>Closing-the-Loop Evidence — Requires Update</li><li>Internationalisation Evidence — Pending Approval</li><li>Societal Impact / SDG Evidence — Missing</li></ul>'+
+      '<div class="note">The inventory is illustrative until MSU confirms its official accreditation evidence checklist.</div>'
+    );
+  }
+
+  if(type==="aol"){
+    wrap(
+      "AoL & Closing-the-Loop Summary",
+      "Illustrative programme-level Assurance of Learning report.",
+      summaryBoxes([["Programmes","3"],["Learning Goals","11"],["Assessment Complete","81%"],["Closing the Loop","66%"]])+
+      '<h3>Illustrative Programme View</h3><ul><li>MBA — 92% assessment completion; 75% Closing the Loop.</li><li>EMBA — 81% assessment completion; 68% Closing the Loop.</li><li>DBA — 70% assessment completion; 55% Closing the Loop.</li></ul>'+
+      '<div class="note">AoL figures are demo values only because this demonstration does not use live institutional AoL data.</div>'
+    );
+  }
+
+  if(type==="quality"){
+    wrap(
+      "Data Quality Exception Report",
+      "Validation summary calculated from the sample faculty dataset.",
+      summaryBoxes([["Records Loaded",f.total],["Valid Degree Years",f.valid],["Require Review",f.review],["PhD Field Complete",f.phd]])+
+      '<h3>Exception Summary</h3><p>'+f.review+' faculty records do not contain a valid numeric highest-degree year. These should be reviewed before any rule requiring degree timing or recency is applied.</p>'+
+      '<h3>Control Principle</h3><p>CLEAR should separate source-data validation from accreditation classification. Data issues should be corrected first, followed by rule-based accreditation processing.</p>'
+    );
+  }
+}
+document.querySelectorAll(".generate").forEach(btn=>btn.addEventListener("click",()=>generate(btn.dataset.report)));
+document.querySelectorAll(".open").forEach(btn=>btn.addEventListener("click",()=>window.location.href=btn.dataset.target));
+</script>
+</body>
+</html>
