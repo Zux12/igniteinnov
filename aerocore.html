@@ -200,6 +200,100 @@
   #simulation {break-inside:avoid;print-color-adjust:exact;-webkit-print-color-adjust:exact}
   #simulation #ac-animate {display:none}
 }
+/* Study-specific controls remain separate from the hypothetical slider. */
+#simulation {padding-top:clamp(32px,3.6vw,48px);padding-bottom:clamp(36px,4vw,58px)}
+#simulation .ac-heading {margin-bottom:20px}
+#simulation .ac-title-row {display:flex;align-items:center;justify-content:space-between;gap:14px 24px;margin:0 0 10px;flex-wrap:wrap}
+#simulation .ac-title-row h2 {margin:0}
+#simulation .ac-mode {display:flex;gap:4px;align-items:stretch;padding:4px;border:1px solid #32485f;border-radius:14px;background:#121d2c}
+#simulation .ac-mode button {display:flex;align-items:center;justify-content:center;gap:8px;color:#bdd0e7;padding:0 16px;background:transparent;border-radius:10px;border:1px solid transparent}
+#simulation .ac-mode button:hover {color:white;background:#223148}
+#simulation .ac-mode button[aria-pressed=true] {background:#183958;color:#b0eeff;border-color:#4087af}
+#simulation .ac-benchmark {width:min(82%,15vw,170px);aspect-ratio:1;position:relative;display:grid;place-items:center;justify-self:center;margin-bottom:42px}
+#simulation .ac-benchmark svg {display:block;width:100%;height:100%;filter:drop-shadow(0 0 15px #2c9aff3d)}
+#simulation .ac-benchmark div {position:absolute;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center;line-height:1.1;gap:4px}
+#simulation .ac-benchmark strong {font-size:clamp(1.9rem,3.25vw,2.65rem);letter-spacing:-.045em;line-height:1;color:#f4fbff}
+#simulation .ac-benchmark span {font-size:.94rem;color:#a7e6ff}
+#simulation .ac-studies {display:grid;gap:12px}
+#simulation .ac-choice {display:grid;grid-template-columns:10rem 1fr;align-items:center;gap:10px}
+#simulation .ac-choice>span {font-size:.98rem;font-weight:620;color:#e0eaf8}
+#simulation .ac-choice>div {display:flex;gap:8px;min-width:0}
+#simulation .ac-choice button {border-radius:9px;min-height:44px;flex:1 1 0}
+#simulation .ac-choice button span {font-weight:500}
+#simulation .ac-settings button[aria-pressed=true] {border-color:#64c6ef;color:#b9f0ff;background:#173d59}
+#simulation .ac-endpoints button[aria-pressed=true] {color:#121820;background:#ff964f;border-color:#ffad75}
+#simulation .ac-sources {border-top:1px solid var(--line);background:#101b2a;padding:17px clamp(22px,3vw,40px)}
+#simulation .ac-sources article {display:flex;justify-content:space-between;align-items:center;gap:16px 30px}
+#simulation .ac-sources article:not([hidden])+article:not([hidden]) {margin-top:20px}
+#simulation .ac-sources h3 {font-size:1.05rem;font-weight:670;line-height:1.45;margin:0 0 5px}
+#simulation .ac-sources h3 span {color:var(--blue);font-weight:530}
+#simulation .ac-sources p {font-size:1rem;color:#d3e0f0;line-height:1.5;max-width:845px}
+#simulation .ac-sources cite {display:block;margin-top:6px;color:var(--sub);font-size:.865rem;line-height:1.45}
+#simulation .ac-sources a {display:inline-flex;align-items:center;gap:8px;white-space:nowrap;color:var(--blue);font-weight:650;text-decoration:underline;text-underline-offset:4px;font-size:.93rem;padding:9px 0}
+#simulation .ac-sources a:hover {color:#fff}
+#simulation .ac-sources a:focus-visible {outline:3px solid #a0dfff;outline-offset:4px}
+#simulation .ac-sources a:before {content:'';display:block;width:16px;height:20px;background:currentColor;clip-path:polygon(0 0,63% 0,100% 29%,100% 100%,0 100%,0 0,11% 9%,11% 91%,89% 91%,89% 34%,57% 34%,57% 9%,11% 9%,0 0)}
+#simulation .ac-console {padding-block:19px}
+#simulation .ac-stage {padding-block:13px}
+@media(max-width:1050px){
+  #simulation .ac-choice {grid-template-columns:8.4rem 1fr}
+  #simulation .ac-choice>span {font-size:.9rem}
+  #simulation .ac-choice>div {gap:5px}
+  #simulation .ac-mode button {padding-inline:12px}
+  #simulation .ac-console {gap:24px}
+}
+@media(max-width:940px){
+  #simulation .ac-benchmark {width:80%;max-width:165px}
+  #simulation .ac-choice {grid-template-columns:1fr;gap:6px}
+  #simulation .ac-studies {gap:10px}
+  #simulation .ac-benchmark strong {font-size:clamp(1.7rem,4.4vw,2.45rem)}
+  #simulation .ac-sources article {gap:20px}
+}
+@media(max-width:800px){
+  #simulation .ac-studies {grid-template-columns:1fr 1fr;gap:18px}
+  #simulation .ac-mode {display:grid;grid-template-columns:1fr 1fr}
+  #simulation .ac-console {gap:16px}
+  #simulation .ac-sources {padding:16px 20px}
+  #simulation .ac-sources article {display:block}
+  #simulation .ac-sources a {padding-bottom:1px}
+}
+@media(max-width:680px){
+  #simulation .ac-studies {grid-template-columns:1fr;gap:12px}
+  #simulation .ac-choice {grid-template-columns:9rem 1fr}
+  #simulation .ac-title-row {margin-bottom:12px}
+}
+@media(max-width:600px){
+  #simulation .ac-mode {width:100%}
+  #simulation .ac-mode button {gap:6px;padding-inline:4px;font-size:.875rem}
+  #simulation .ac-benchmark {align-self:start;width:96%;margin:13% 0 0}
+  #simulation .ac-benchmark div {gap:2px}
+  #simulation .ac-benchmark strong {font-size:clamp(1.1rem,5.6vw,1.9rem)}
+  #simulation .ac-benchmark span {font-size:clamp(.66rem,2.8vw,.84rem)}
+  #simulation .ac-console {padding-block:15px}
+  #simulation .ac-sources {padding:15px 16px}
+  #simulation .ac-sources h3 {font-size:1rem}
+  #simulation .ac-sources h3 span {white-space:nowrap}
+  #simulation .ac-sources p {font-size:.96rem}
+  #simulation .ac-sources cite {font-size:.82rem}
+}
+@media(max-width:485px){
+  #simulation .ac-choice {grid-template-columns:1fr}
+  #simulation .ac-choice>div {gap:7px}
+  #simulation .ac-choice button {min-height:42px}
+  #simulation .ac-which {display:block}
+  #simulation .ac-mode button {font-size:.85rem}
+  #simulation .ac-example {font-size:.77rem;gap:5px}
+  #simulation #ac-animate {min-width:fit-content}
+  #simulation .ac-sources h3 span {display:block}
+}
+@media(max-width:385px){
+  #simulation .ac-mode button svg {display:none}
+  #simulation .ac-mode button {font-size:.815rem}
+  #simulation .ac-benchmark span {font-size:.615rem}
+  #simulation .ac-example {line-height:1.2;padding-right:6px}
+}
+#simulation .ac-sources cite span {display:inline-block;overflow-wrap:anywhere}
+#simulation .ac-sources article>div {min-width:0}
 </style>
 </head>
 
@@ -298,15 +392,27 @@ spaces where maintaining environmental hygiene is essential.
   <div class="container">
     <header class="ac-heading">
       <div class="ac-kicker"><span></span>AeroCore <b>/</b> Interactive demo</div>
-      <h2 id="ac-title">Viral inactivation simulator</h2>
-      <p>Choose a hypothetical reduction to see how much viral infectivity would remain.</p>
+      <div class="ac-title-row">
+        <h2 id="ac-title">Viral inactivation simulator</h2>
+        <div class="ac-mode" id="ac-mode" role="group" aria-label="Simulation view" hidden>
+          <button type="button" data-view="studies" aria-pressed="true">
+            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round" aria-hidden="true"><path d="M12 6Q8 3 2 5v14q6-2 10 1 4-3 10-1V5q-6-2-10 1v14"/></svg>
+            PhiX174 studies
+          </button>
+          <button type="button" data-view="custom" aria-pressed="false">
+            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" aria-hidden="true"><path d="M3 7h3m6 0h9M3 17h9m6 0h3"/><circle cx="9" cy="7" r="3"/><circle cx="15" cy="17" r="3"/></svg>
+            Custom example
+          </button>
+        </div>
+      </div>
+      <p id="ac-intro">Explore UV studies of PhiX174 (ΦX174), a virus that infects bacteria. These studies did not test AeroCore.</p>
     </header>
     <div class="ac-panel">
       <div class="ac-stage">
         <div class="ac-topline">
           <span class="ac-example">
             <svg viewBox="0 0 20 20" width="17" height="17" fill="none" stroke="currentColor" stroke-width="1.65" aria-hidden="true"><circle cx="10" cy="10" r="8"/><path d="M10 9v5M10 5.7V7"/></svg>
-            Illustrative only
+            <span id="ac-tag">Air · Study example</span>
           </span>
           <button id="ac-animate" type="button" hidden>
             <svg width="15" height="15" viewBox="0 0 16 16" aria-hidden="true" fill="currentColor"><path d="M3 2.6Q3 1.25 4.25 2L14 7.2Q15.25 8 14 8.8L4.25 14Q3 14.75 3 13.4Z"/></svg>
@@ -328,7 +434,24 @@ spaces where maintaining environmental hygiene is essential.
             <canvas id="ac-before" width="520" height="520" aria-hidden="true"></canvas>
             <figcaption><span>Before</span><strong>1,000</strong></figcaption>
           </figure>
-          <div class="ac-unit" aria-hidden="true">
+          <div class="ac-benchmark" id="ac-benchmark" aria-hidden="true">
+            <svg viewBox="0 0 220 220" focusable="false">
+              <defs>
+                <linearGradient id="ac-light" x1="0" y1="1" x2=".95" y2="0">
+                  <stop stop-color="#57e5fc"/><stop offset=".55" stop-color="#4dbdfb"/><stop offset="1" stop-color="#667ffd"/>
+                </linearGradient>
+                <radialGradient id="ac-well">
+                  <stop stop-color="#102a48"/><stop offset=".88" stop-color="#081a31"/><stop offset="1" stop-color="#1a4770"/>
+                </radialGradient>
+              </defs>
+              <circle cx="110" cy="110" r="106" stroke="#659cd5" stroke-width=".9" fill="#08223c"/>
+              <circle cx="110" cy="110" r="97" stroke="#2a4962" fill="url(#ac-well)" stroke-width="9"/>
+              <circle id="ac-arc" cx="110" cy="110" r="97" pathLength="100" stroke="url(#ac-light)" fill="none" stroke-width="9" stroke-dasharray="90 100" transform="rotate(-90 110 110)"/>
+              <circle cx="110" cy="110" r="86" stroke="#5483a9" fill="none" stroke-width="2" stroke-dasharray="1 6.5"/>
+            </svg>
+            <div><strong id="ac-percent">90%</strong><span>reduction</span></div>
+          </div>
+          <div class="ac-unit" id="ac-unit" aria-hidden="true" hidden>
             <svg viewBox="0 0 260 320" xmlns="http://www.w3.org/2000/svg" focusable="false">
   <defs>
     <linearGradient id="ac-face" x1="0" y1="0.2" x2="1" y2="0.4">
@@ -404,7 +527,24 @@ spaces where maintaining environmental hygiene is essential.
         <div class="ac-key"><i aria-hidden="true"></i>One orange dot represents one unit of relative infectivity.</div>
       </div>
       <div class="ac-console">
-        <div class="ac-controls">
+        <div class="ac-studies" id="ac-studies" hidden>
+          <div class="ac-choice" role="group" aria-labelledby="ac-where">
+            <span id="ac-where">Study setting</span>
+            <div class="ac-settings">
+              <button type="button" data-study="air" aria-pressed="true">Air</button>
+              <button type="button" data-study="surface" aria-pressed="false">Surface</button>
+              <button type="button" data-study="liquid" aria-pressed="false">Liquid</button>
+            </div>
+          </div>
+          <div class="ac-choice" role="group" aria-labelledby="ac-which">
+            <span id="ac-which">Study benchmark</span>
+            <div class="ac-endpoints">
+              <button type="button" data-endpoint="90" aria-pressed="true">90% <span>· 1 log</span></button>
+              <button type="button" data-endpoint="99" aria-pressed="false">99% <span>· 2 log</span></button>
+            </div>
+          </div>
+        </div>
+        <div class="ac-controls" id="ac-controls" hidden>
           <div class="ac-label">
             <label for="ac-pct">Assumed reduction</label>
             <strong id="ac-value">90%</strong>
@@ -430,18 +570,46 @@ spaces where maintaining environmental hygiene is essential.
           <p class="ac-sentence" id="ac-result">100 of 1,000 units would remain.</p>
         </div>
       </div>
+      <div class="ac-sources" id="ac-sources" aria-live="polite" aria-atomic="true">
+        <article data-source="air" data-levels="90 99">
+          <div>
+            <h3>Airborne PhiX174 <span>· Tseng &amp; Li (2005)</span></h3>
+            <p>The authors studied airborne viruses in a test chamber. They reported 90% and 99% inactivation benchmarks for PhiX174. Humidity affected how the virus responded to UV.</p>
+            <cite>Aerosol Science and Technology, 39(12), 1136–1142 <span>· DOI 10.1080/02786820500428575</span></cite>
+          </div>
+          <a href="https://tcu.elsevierpure.com/en/publications/inactivation-of-virus-containing-aerosols-by-ultraviolet-germicid/" target="_blank" rel="noopener noreferrer" aria-label="View the airborne PhiX174 study by Tseng and Li (2005) in a new tab">View study</a>
+        </article>
+        <article data-source="surface" data-levels="90 99">
+          <div>
+            <h3>PhiX174 on a surface <span>· Tseng &amp; Li (2007)</span></h3>
+            <p>The researchers studied PhiX174 on a gelatin-based surface. Their 90% and 99% benchmarks describe that test surface. Other materials may give different results.</p>
+            <cite>Journal of Occupational and Environmental Hygiene, 4(6), 400–405 <span>· DOI 10.1080/15459620701329012</span></cite>
+          </div>
+          <a href="https://pubmed.ncbi.nlm.nih.gov/17474029/" target="_blank" rel="noopener noreferrer" aria-label="View the surface study by Tseng and Li (2007) in a new tab">View study</a>
+        </article>
+        <article data-source="liquid" data-levels="90">
+          <div>
+            <h3>PhiX174 in liquid <span>· Weyersberg et al. (2023)</span></h3>
+            <p>PhiX174 in a liquid suspension responded differently to different UV wavelengths. The simulation shows the study’s one-log benchmark, a 90% reduction in infectivity.</p>
+            <cite>AIMS Microbiology, 9(3), 431–443 <span>· DOI 10.3934/microbiol.2023023</span></cite>
+          </div>
+          <a href="https://aimspress.com/article/doi/10.3934/microbiol.2023023" target="_blank" rel="noopener noreferrer" aria-label="View the liquid study by Weyersberg and colleagues (2023) in a new tab">View study</a>
+        </article>
+      </div>
       <div class="ac-foot">
-        <p id="ac-disclaimer">These examples do not measure or predict AeroCore’s performance. Laboratory testing is still needed.</p>
+        <p id="ac-disclaimer">AeroCore’s expected reduction is unknown until the unit undergoes laboratory testing.</p>
         <details>
           <summary>How it works</summary>
           <div class="ac-explain">
+            <p>The researchers used reduction benchmarks to compare how PhiX174 responded to UV. Each percentage marks a level they analysed. It does not describe an average reduction. The studies addressed different settings, so the percentages cannot tell us which setting works best.</p>
+            <p>If AeroCore matched the selected benchmark in a lab test, the fraction remaining would match the display. These examples do not establish effectiveness against human viruses or a reduction in infection risk.</p>
             <p>The scale starts at 1,000 so you can compare percentages. Each dot represents a relative amount of infectivity. The dots do not count individual viruses or show where they travel.</p>
             <p>The remaining amount equals 1,000 × (1 − reduction ÷ 100). Log reduction is log<sub>10</sub>(1,000 ÷ remaining amount), rounded to two decimal places.</p>
             <p>For example, a 90% reduction leaves 100 units, while 99% leaves 10. Each additional log means ten times less remains. The animation simply compares the two values. Its speed has no relationship to treatment time.</p>
           </div>
         </details>
       </div>
-      <noscript><p>Enable JavaScript to use the slider. The static example assumes a 90% reduction.</p></noscript>
+      <noscript><p>Enable JavaScript to switch between studies or try a custom example. The static view illustrates the 90% benchmark for air.</p></noscript>
     </div>
   </div>
 </section>
@@ -604,6 +772,37 @@ alt="AeroCore">
   const slider = get('pct');
   const buttons = Array.from(root.querySelectorAll('[data-pct]'));
   const play = get('animate');
+  const views = Array.from(root.querySelectorAll('[data-view]'));
+  const settings = Array.from(root.querySelectorAll('[data-study]'));
+  const levels = Array.from(root.querySelectorAll('[data-endpoint]'));
+  const sources = Array.from(root.querySelectorAll('[data-source]'));
+  const studyIntro = get('intro').textContent;
+  let study = 'air';
+  let endpoint = 90;
+  let isStudy = true;
+  const chosenReduction = () => isStudy ? endpoint : Number(slider.value);
+  function setView() {
+    const source = sources.find(s => s.dataset.source === study);
+    const available = source.dataset.levels.split(' ').map(Number);
+    if (!available.includes(endpoint)) endpoint = available[0];
+    const settingName = settings.find(b => b.dataset.study === study).textContent;
+    get('intro').textContent = isStudy ? studyIntro :
+      'Choose a hypothetical reduction to see how much viral infectivity would remain. This example uses your own assumptions.';
+    get('tag').textContent = isStudy ? settingName + ' · Study example' : 'Illustrative only';
+    get('studies').hidden = get('sources').hidden = get('benchmark').hidden = !isStudy;
+    get('controls').hidden = get('unit').hidden = isStudy;
+    sources.forEach(s => {s.hidden = s !== source;});
+    views.forEach(b => b.setAttribute('aria-pressed',String((b.dataset.view === 'studies') === isStudy)));
+    settings.forEach(b => b.setAttribute('aria-pressed',String(b.dataset.study === study)));
+    levels.forEach(b => {
+      const value = Number(b.dataset.endpoint);
+      b.hidden = !available.includes(value);
+      b.setAttribute('aria-pressed',String(value === endpoint));
+    });
+    get('percent').textContent = endpoint + '%';
+    get('arc').setAttribute('stroke-dasharray',endpoint + ' 100');
+    update();
+  }
   const motion = window.matchMedia('(prefers-reduced-motion: reduce)');
   const baseline = 1000;
   const number = n => n.toLocaleString('en-US');
@@ -683,7 +882,7 @@ alt="AeroCore">
   }
 
   let frame = 0, pendingPaint = 0;
-  const residual = () => baseline - Math.round(Number(slider.value)*10);
+  const residual = () => baseline - Math.round(chosenReduction()*10);
   // Many input events may arrive before a single browser paint.
   function showRemaining(amount, defer) {
     cancelAnimationFrame(pendingPaint);
@@ -693,13 +892,13 @@ alt="AeroCore">
   }
   function update(event) {
     cancelAnimationFrame(frame);frame=0;
-    const assumed = Number(slider.value);
+    const assumed = chosenReduction();
     const remain = residual();
-    const pct = assumed + '%';
+    const pct = slider.value + '%';
     get('value').textContent = pct;
-    slider.style.setProperty('--fill', (100*assumed/Number(slider.max)) + '%');
+    slider.style.setProperty('--fill', (100*Number(slider.value)/Number(slider.max)) + '%');
     slider.setAttribute('aria-valuetext',pct + ' assumed reduction');
-    buttons.forEach(b => b.setAttribute('aria-pressed',String(Number(b.dataset.pct) === assumed)));
+    buttons.forEach(b => b.setAttribute('aria-pressed',String(Number(b.dataset.pct) === Number(slider.value))));
     get('left').textContent = (remain/10) + '%';
     get('log').textContent = Math.log10(baseline / remain).toFixed(2);
     get('result').textContent = number(remain) + ' of 1,000 units would remain.';
@@ -744,6 +943,19 @@ alt="AeroCore">
     }
     frame = requestAnimationFrame(step);
   }
+  views.forEach(b => b.addEventListener('click',() => {
+    isStudy = b.dataset.view === 'studies';
+    setView();
+  }));
+  settings.forEach(b => b.addEventListener('click',() => {
+    study = b.dataset.study;
+    setView();
+  }));
+  levels.forEach(b => b.addEventListener('click',() => {
+    if (b.hidden) return;
+    endpoint = Number(b.dataset.endpoint);
+    setView();
+  }));
   slider.addEventListener('input',update);
   buttons.forEach(btn => btn.addEventListener('click',() => {
     slider.value = btn.dataset.pct;
@@ -754,7 +966,8 @@ alt="AeroCore">
   else motion.addListener(update);
   window.addEventListener('beforeprint',update);
   document.addEventListener('visibilitychange',()=>{ if(document.hidden && frame) update(); });
-  update();
+  setView();
+  get("mode").hidden = false;
 })();
 </script>
 </body>
