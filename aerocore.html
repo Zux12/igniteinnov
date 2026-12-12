@@ -13,6 +13,194 @@
 
 <link rel="stylesheet" href="/assets/css/style.css">
 
+<style>
+/* Local to AeroCore */
+.ac-demo-link {
+  display:inline-flex; align-items:center; gap:.55rem; margin:.8rem 1rem;
+  color:#12437d; font-weight:700; text-underline-offset:4px; line-height:1.5;
+}
+.ac-demo-link:hover { color:#092747 }
+.ac-demo-link:focus-visible {outline:3px solid #1159a1;outline-offset:4px}
+#simulation {
+  --blue:#7bdafa; --orange:#ff9348; --line:rgba(166,197,231,.18);
+  --paper:#f5f9ff; --sub:#b8c9df;
+  color:var(--paper); background:#0b0d12; scroll-margin-top:12px;
+  padding:clamp(36px,5vw,72px) 0; font-variant-numeric:tabular-nums;
+  border-top:1px solid rgba(154,191,225,.1);
+}
+#simulation [hidden]{display:none!important}
+#simulation p,#simulation figure { margin:0 }
+#simulation .ac-heading {margin-bottom:24px}
+#simulation .ac-kicker {
+  display:flex; align-items:center; gap:10px; margin-bottom:9px; color:var(--blue);
+  letter-spacing:.145em; font-size:.78rem; font-weight:750; text-transform:uppercase
+}
+#simulation .ac-kicker span {width:23px;height:2px;background:var(--orange)}
+#simulation .ac-kicker b {color:#627b99;font-weight:500}
+#simulation h2 {font-size:clamp(1.85rem,3vw,2.6rem);line-height:1.15;letter-spacing:-.035em;margin:0 0 10px}
+#simulation .ac-heading p{color:#bfcbda;font-size:1.05rem;line-height:1.55}
+#simulation .ac-panel {
+  background:#101926; border:1px solid #293b51; border-radius:21px; overflow:hidden;
+  box-shadow:0 18px 50px rgba(0,0,0,.19)
+}
+#simulation .ac-stage {
+  position:relative; isolation:isolate; padding:14px 24px 17px;
+  background:
+    radial-gradient(ellipse 33% 85% at 50% 52%,#124974 0%,#0d294d 41%,transparent 90%),
+    radial-gradient(ellipse 27% 90% at 20% 50%,#23232e,transparent 86%),
+    radial-gradient(ellipse 26% 90% at 80% 50%,#112c47,transparent 86%),
+    #071323;
+}
+#simulation .ac-stage:before {
+  position:absolute; inset:0; content:""; pointer-events:none; z-index:-1;
+  background-image:linear-gradient(#84c8ff0a 1px, transparent 1px),linear-gradient(90deg,#84c8ff0a 1px,transparent 1px);
+  background-size:42px 42px; background-position:center
+}
+#simulation .ac-topline {min-height:40px;display:flex;justify-content:space-between;align-items:center;position:relative;z-index:2}
+#simulation .ac-example {color:#ffd2ab;display:flex;gap:7px;align-items:center;font-size:.875rem;font-weight:600}
+#simulation button {
+  font:inherit; font-size:.9rem; font-weight:650; cursor:pointer; color:#e5efff;
+  border:1px solid #40546c;background:#19283b; padding:0;min-height:40px;
+  transition:background .14s,border-color .14s;touch-action:manipulation
+}
+#simulation button:hover {border-color:#86c8ef;background:#233951}
+#simulation :is(button,summary,input):focus-visible {outline:3px solid #a0dfff;outline-offset:4px}
+#simulation #ac-animate {
+  border-radius:24px;display:inline-flex;align-items:center;justify-content:center;
+  gap:8px;min-width:155px;padding:0 14px;background:#0e233c;color:#ddf4ff;border-color:#396183
+}
+#simulation #ac-animate svg {color:var(--blue)}
+#simulation #ac-animate:hover {background:#183858}
+#simulation .ac-scene {
+  display:grid;grid-template-columns:1fr 29% 1fr;align-items:center;
+  width:96%; margin:-18px auto 4px; position:relative
+}
+#simulation .ac-waves {
+  position:absolute;left:50%;transform:translateX(-50%);width:115%;top:0;height:95%;z-index:-1
+}
+#simulation .ac-field {text-align:center;min-width:0;display:flex;flex-direction:column;align-items:center}
+#simulation canvas {width:min(100%,20vw,238px);height:auto;aspect-ratio:1;display:block}
+#simulation .ac-field figcaption {
+  display:flex;justify-content:center;align-items:baseline;gap:12px;line-height:1.16;
+  color:#d3e1f4; font-size:1rem; font-weight:500; margin-top:2px
+}
+#simulation .ac-field strong {font-size:clamp(1.75rem,2.9vw,2.2rem);color:var(--paper);letter-spacing:-.04em;font-weight:680}
+#simulation .ac-unit {display:flex;justify-content:center;align-items:center;min-width:0}
+#simulation .ac-unit svg {display:block;width:min(100%,22vw,250px);height:auto;overflow:visible}
+#simulation .ac-key {text-align:center;color:#c6d5e8;font-size:.875rem;line-height:1.45;padding-top:7px}
+#simulation .ac-key i {display:inline-block;width:8px;height:8px;border-radius:50%;margin:0 8px 1px 0;background:#ffae60;box-shadow:0 0 8px #ff9046a6}
+#simulation .ac-console {
+  border-top:1px solid var(--line);display:grid;align-items:center;grid-template-columns:1.35fr 1fr;
+  gap:clamp(26px,4vw,60px); padding:22px clamp(22px,3vw,40px) 24px
+}
+#simulation .ac-controls {min-width:0}
+#simulation .ac-label {display:flex;justify-content:space-between;align-items:center;gap:.5rem;line-height:1.25}
+#simulation .ac-label label {font-size:1rem;font-weight:650}
+#simulation #ac-value {color:var(--orange);font-size:1.5rem;letter-spacing:-.02em}
+#simulation input[type="range"] {
+  --fill:90.09%; appearance:none;-webkit-appearance:none; display:block; margin:3px 0 8px; width:100%;
+  cursor:pointer; height:32px; background:transparent; accent-color:var(--orange); touch-action:pan-y
+}
+#simulation input::-webkit-slider-runnable-track {
+  height:5px;border-radius:4px;
+  background:linear-gradient(90deg,#fc7623,var(--orange) var(--fill),#3b506a var(--fill))
+}
+#simulation input::-webkit-slider-thumb {
+  -webkit-appearance:none;width:19px;height:19px;margin-top:-7px; background:#ff8531;
+  border-radius:50%;border:3px solid #fff1e7;box-shadow:0 0 0 5px #fb782121
+}
+#simulation input::-moz-range-track {height:5px;background:#3b506a;border-radius:4px}
+#simulation input::-moz-range-progress {height:5px;background:var(--orange);border-radius:4px}
+#simulation input::-moz-range-thumb {
+  width:13px;height:13px;border-radius:50%;border:3px solid #fff1e7;background:#ff8531;box-shadow:0 0 0 5px #fb782121
+}
+#simulation .ac-presets {display:grid;gap:9px;grid-template-columns:repeat(5,1fr)}
+#simulation .ac-presets button {border-radius:9px}
+#simulation .ac-presets button[aria-pressed=true] {color:#121820;background:#ff964f;border-color:#ffad75}
+#simulation .ac-readout {
+  padding-left:clamp(24px,4vw,50px);border-left:1px solid var(--line);
+  display:grid;grid-template-columns:auto auto;justify-content:space-between;align-content:center;
+  gap:12px 22px;line-height:1.4
+}
+#simulation .ac-readout p {font-size:.92rem;color:var(--sub)}
+#simulation .ac-readout strong {
+  display:block; font-size:clamp(1.9rem,3vw,2.45rem); line-height:1.2;letter-spacing:-.035em;
+  font-weight:650; margin-top:4px;color:var(--blue)
+}
+#simulation .ac-readout #ac-log {color:var(--paper)}
+#simulation .ac-readout .ac-sentence {grid-column:1/-1;font-size:1rem;color:#e0eafa}
+#simulation .ac-foot {
+  padding:16px clamp(22px,3vw,40px);background:#0d1520;border-top:1px solid var(--line);
+  color:var(--sub);font-size:.875rem;line-height:1.55;
+  display:flex;flex-wrap:wrap;justify-content:space-between;gap:10px 25px;align-items:baseline
+}
+#simulation .ac-foot>p {flex:1 1 450px}
+#simulation details[open] {flex:1 0 100%}
+#simulation summary {font-weight:650;cursor:pointer;color:var(--blue);list-style:none;width:fit-content}
+#simulation summary::-webkit-details-marker {display:none}
+#simulation summary:after {content:'+';margin-left:8px;font-size:1rem;line-height:1}
+#simulation details[open] summary:after {content:'−'}
+#simulation .ac-explain {max-width:850px}
+#simulation .ac-explain p {font-size:1rem;margin:12px 0}
+@media(max-width:940px){
+  #simulation .ac-console {grid-template-columns:1.2fr 1fr;gap:24px}
+  #simulation .ac-readout{gap:10px 16px;padding-left:24px}
+  #simulation .ac-readout p{font-size:.875rem}
+  #simulation .ac-presets{gap:6px}
+  #simulation .ac-scene{margin-top:-4px;width:100%;grid-template-columns:1fr 32% 1fr}
+  #simulation canvas {width:min(100%,25vw)}
+  #simulation .ac-unit svg{width:min(100%,24vw)}
+}
+@media(max-width:800px){
+  #simulation .ac-console{grid-template-columns:1fr;gap:19px;padding:20px}
+  #simulation .ac-readout{border-left:0;border-top:1px solid var(--line);padding:17px 0 0;grid-template-columns:auto auto 1fr;align-items:center;gap:26px}
+  #simulation .ac-readout .ac-sentence {grid-column:auto;justify-self:end;text-align:right;max-width:185px}
+  #simulation .ac-heading{margin-bottom:18px}
+}
+@media(max-width:600px){
+  #simulation>.container{padding:0 14px}
+  #simulation .ac-heading{padding:0 3px}
+  #simulation .ac-stage {padding:12px 11px 13px}
+  #simulation .ac-panel {border-radius:15px}
+  #simulation .ac-kicker {letter-spacing:.11em;font-size:.75rem}
+  #simulation .ac-heading p {font-size:1rem}
+  #simulation .ac-example {font-size:.8rem;gap:5px}
+  #simulation #ac-animate {font-size:.8rem;min-width:0;padding:0 11px;gap:6px;min-height:38px}
+  #simulation .ac-scene {margin:14px auto 6px;grid-template-columns:1fr 29% 1fr;align-items:start}
+  #simulation .ac-unit {align-self:start;padding-top:2%}
+  #simulation canvas,#simulation .ac-unit svg {width:100%}
+  #simulation .ac-waves {height:75%}
+  #simulation .ac-field figcaption {gap:2px;flex-direction:column;align-items:center;font-size:.875rem;margin-top:6px}
+  #simulation .ac-field strong {font-size:1.55rem}
+  #simulation .ac-key {font-size:.81rem;max-width:290px;margin:auto;text-wrap:balance}
+  #simulation .ac-console {padding:15px 16px 17px;gap:14px}
+  #simulation .ac-label label {font-size:.95rem}
+  #simulation .ac-presets {gap:5px;grid-template-columns:1fr 1fr 1fr 1fr 1.15fr}
+  #simulation .ac-presets button {font-size:.86rem;min-height:42px}
+  #simulation .ac-readout {grid-template-columns:1.3fr 1fr;gap:8px 10px;padding-top:14px}
+  #simulation .ac-readout .ac-sentence {grid-column:1/-1;justify-self:start;text-align:left;max-width:none;font-size:.95rem}
+  #simulation .ac-readout strong{font-size:1.8rem}
+  #simulation .ac-foot {padding:13px 16px}
+}
+@media(max-width:370px){
+  #simulation .ac-console {padding:14px 10px}
+  #simulation .ac-presets {gap:4px}
+  #simulation .ac-presets button {font-size:.8rem}
+  #simulation .ac-kicker {gap:6px;letter-spacing:.06em}
+  #simulation .ac-kicker span {width:12px}
+  #simulation .ac-example svg {display:none}
+  #simulation #ac-animate {font-size:.78rem;padding:0 8px}
+  #simulation .ac-readout p {font-size:.79rem}
+  #simulation .ac-label label {font-size:.9rem}
+}
+@media(prefers-reduced-motion:reduce) {
+  #simulation * {transition:none!important}
+}
+@media print {
+  #simulation {break-inside:avoid;print-color-adjust:exact;-webkit-print-color-adjust:exact}
+  #simulation #ac-animate {display:none}
+}
+</style>
 </head>
 
 <body>
@@ -54,6 +242,10 @@ indoor hygiene, operational efficiency and public safety.
 
 <a href="#collaboration" class="btn">
 Collaborate With Us
+</a>
+<a class="ac-demo-link" href="#simulation">
+  <svg width="19" height="19" viewBox="0 0 20 20" fill="none" aria-hidden="true"><circle cx="10" cy="10" r="8.5" stroke="currentColor" stroke-width="1.6"/><path fill="currentColor" d="M8 5.8v8.4l6.5-4.2z"/></svg>
+  Try the simulation
 </a>
 
 </div>
@@ -101,6 +293,158 @@ spaces where maintaining environmental hygiene is essential.
 </section>
 
 
+
+<section id="simulation" class="section" aria-labelledby="ac-title">
+  <div class="container">
+    <header class="ac-heading">
+      <div class="ac-kicker"><span></span>AeroCore <b>/</b> Interactive demo</div>
+      <h2 id="ac-title">Viral inactivation simulator</h2>
+      <p>Choose a hypothetical reduction to see how much viral infectivity would remain.</p>
+    </header>
+    <div class="ac-panel">
+      <div class="ac-stage">
+        <div class="ac-topline">
+          <span class="ac-example">
+            <svg viewBox="0 0 20 20" width="17" height="17" fill="none" stroke="currentColor" stroke-width="1.65" aria-hidden="true"><circle cx="10" cy="10" r="8"/><path d="M10 9v5M10 5.7V7"/></svg>
+            Illustrative only
+          </span>
+          <button id="ac-animate" type="button" hidden>
+            <svg width="15" height="15" viewBox="0 0 16 16" aria-hidden="true" fill="currentColor"><path d="M3 2.6Q3 1.25 4.25 2L14 7.2Q15.25 8 14 8.8L4.25 14Q3 14.75 3 13.4Z"/></svg>
+            <span>Play animation</span>
+          </button>
+        </div>
+        <div class="ac-scene">
+          <svg class="ac-waves" aria-hidden="true" viewBox="0 0 1140 290" preserveAspectRatio="none">
+            <defs>
+              <linearGradient id="ac-stream" x1="0" x2="1">
+                <stop stop-color="#ff954c" stop-opacity=".06"/><stop offset=".25" stop-color="#ffac6c" stop-opacity=".23"/>
+                <stop offset=".45" stop-color="#77caff" stop-opacity=".75"/><stop offset=".66" stop-color="#36bdff" stop-opacity=".57"/>
+                <stop offset="1" stop-color="#15a4ff" stop-opacity=".15"/>
+              </linearGradient>
+            </defs>
+            <g fill="none" stroke="url(#ac-stream)" stroke-width="1" id="ac-streams"></g>
+          </svg>
+          <figure class="ac-field">
+            <canvas id="ac-before" width="520" height="520" aria-hidden="true"></canvas>
+            <figcaption><span>Before</span><strong>1,000</strong></figcaption>
+          </figure>
+          <div class="ac-unit" aria-hidden="true">
+            <svg viewBox="0 0 260 320" xmlns="http://www.w3.org/2000/svg" focusable="false">
+  <defs>
+    <linearGradient id="ac-face" x1="0" y1="0.2" x2="1" y2="0.4">
+      <stop stop-color="#b8c3d1"/><stop offset=".044" stop-color="#f8fbff"/><stop offset=".13" stop-color="#e9eff7"/>
+      <stop offset=".72" stop-color="#d1dfed"/><stop offset=".95" stop-color="#c4d0e1"/><stop offset="1" stop-color="#8497b2"/>
+    </linearGradient>
+    <linearGradient id="ac-shade" x1=".05" y1="0" x2=".24" y2="1">
+      <stop stop-color="#fff" stop-opacity=".76"/><stop offset=".43" stop-color="#fdfefe" stop-opacity="0"/><stop offset="1" stop-color="#466185" stop-opacity=".28"/>
+    </linearGradient>
+    <linearGradient id="ac-side">
+      <stop stop-color="#6f819d"/><stop offset=".06" stop-color="#afc1d3"/><stop offset=".92" stop-color="#7489a5"/><stop offset="1" stop-color="#c5d5e2"/>
+    </linearGradient>
+    <linearGradient id="ac-lid" x1="0" y1="0" x2=".6" y2="1">
+      <stop stop-color="#9cafc5"/><stop offset=".85" stop-color="#eaf1fc"/><stop offset="1" stop-color="#fcfefe"/>
+    </linearGradient>
+    <linearGradient id="ac-glass" x1="0" y1="0" x2="1" y2="0">
+      <stop stop-color="#152840"/><stop offset=".3" stop-color="#0d5684"/><stop offset=".56" stop-color="#32bbef"/><stop offset="1" stop-color="#06233e"/>
+    </linearGradient>
+    <linearGradient id="ac-aura" x1="0" y1="0" x2="0" y2="1">
+      <stop stop-color="#388bff" stop-opacity=".06"/><stop offset=".5" stop-color="#30c5ff" stop-opacity=".6"/><stop offset="1" stop-color="#00aaff" stop-opacity=".08"/>
+    </linearGradient>
+    <radialGradient id="ac-floor"><stop stop-color="#45bcff" stop-opacity=".52"/><stop offset="1" stop-color="#1194fd" stop-opacity="0"/></radialGradient>
+    <filter id="ac-blur" x="-120%" y="-35%" width="340%" height="170%"><feGaussianBlur stdDeviation="4.5"/></filter>
+    <path id="ac-slot" d="M0 0 h4 q1 0 2 .6 L38 15 q1.8 1.3 -.8 1.4 h-3 q-1.5 0 -3 -.6 L-1 1.6 Q-3 .2 0 0Z"/>
+    <path id="ac-body" d="M104 55 Q106 51 114 51 L202 46 Q213 46 213 57 L213 259 Q213 268 204 270 L117 283 Q104 285 104 273Z"/>
+  </defs>
+  <ellipse cx="129" cy="273" rx="129" ry="36" fill="url(#ac-floor)"/>
+  <g fill="none" stroke="#5ac8ff">
+    <ellipse cx="129" cy="271" rx="119" ry="31" opacity=".23" stroke-width=".8"/>
+    <ellipse cx="129" cy="271" rx="107" ry="26" opacity=".44" stroke-dasharray="2 5"/>
+    <ellipse cx="129" cy="271" rx="99" ry="23" opacity=".6" stroke-width=".7"/>
+  </g>
+  <path fill="#020c19" opacity=".83" filter="url(#ac-blur)" d="M44 249 L117 291 L218 270 L154 237Z"/>
+  <path d="M55 237v13l10 6 7-3v-10M110 271v14l6 4 10-1v-10M191 263v12l10-2v-12" fill="#364659" stroke="#0d1b30" stroke-width="1.4"/>
+  <path d="M47 32 L107 50 L115 282 Q107 284 101 279 L52 248 Q45 244 45 236 V40Z" fill="url(#ac-side)"/>
+  <path d="M46 39 Q45 29 55 28 L141 24 Q148 24 155 27 L208 46 Q211 47 212 51 L109 58Z" fill="url(#ac-lid)"/>
+  <g transform="translate(91 29) skewY(-2)" fill="#30465c" stroke="#7f94a8" stroke-width=".48">
+    <use href="#ac-slot"/><use href="#ac-slot" x="8"/><use href="#ac-slot" x="16"/><use href="#ac-slot" x="24"/>
+    <use href="#ac-slot" x="32"/><use href="#ac-slot" x="40"/><use href="#ac-slot" x="48"/>
+  </g>
+  <path d="M46 39Q45 30 53 33L103 51Q109 53 109 63V278Q109 284 103 281" fill="none" stroke="#edf7ff" stroke-opacity=".88" stroke-width="2"/>
+  <path d="M53 58 L95 75 L95 253 L53 228Z" fill="#324d65" stroke="#bbd7ef" stroke-width="1.6"/>
+  <path d="M55 60 L93 76 L93 249 L55 227Z" fill="url(#ac-glass)" stroke="#0d2642" stroke-width="1.1"/>
+  <path d="M57 63 L91 77 L91 99 L57 145ZM57 159 L91 111 L91 118 L57 165Z" fill="#e9fcff" opacity=".15"/>
+  <g stroke-linecap="round">
+    <path d="M67 78V222M82 85V230" stroke="#20dcff" stroke-width="11" filter="url(#ac-blur)"/>
+    <path d="M67 78V222M82 85V230" stroke="#a2ffff" stroke-width="5"/>
+    <path d="M67 78V222M82 85V230" stroke="#fff" stroke-width="2.6"/>
+    <path d="M67 74V78 M67 223V227 M82 81V85 M82 231V235" stroke="#a1b1c5" stroke-width="6"/>
+  </g>
+  <path d="M53 60L95 78V252L54 227Z" fill="url(#ac-aura)" filter="url(#ac-blur)" opacity=".53"/>
+  <use href="#ac-body" fill="url(#ac-face)"/>
+  <use href="#ac-body" fill="url(#ac-shade)"/>
+  <path d="M109 69V61 Q109 54 116 54 L204 49Q209 49 210 54" fill="none" stroke="white" stroke-width="1.7" opacity=".86"/>
+  <path d="M111 276 Q113 281 118 280 L204 267 Q209 266 210 262" fill="none" stroke="#f4fbff" opacity=".62"/>
+  <g transform="matrix(1,-.06,0,1,170,70)">
+    <rect width="31" height="14" rx="3" fill="#1c2a3a" stroke="#97b3c8"/>
+    <g stroke="#68eeff" stroke-width="1.1" fill="none"><path d="M8 4.6a3.35 3.35 0 1 0 3.6 0M9.8 3v4M18 8h2M21 7h2M24 6h2"/></g>
+    <circle cx="-9" cy="7" r="1.7" fill="#1c9a88"/><circle cx="-16" cy="7" r="1.7" fill="#92a5b6"/>
+  </g>
+  <g transform="matrix(1,-.13,0,1,159,233)" text-anchor="middle" font-family="Arial,sans-serif" fill="#15293e">
+    <text font-weight="900" font-size="14.4" letter-spacing="-.6">AERO<tspan fill="#0864c7">CORE</tspan></text>
+    <text y="11" font-size="6.2" font-weight="700" letter-spacing="1.3">SMART UVC</text>
+  </g>
+</svg>
+
+          </div>
+          <figure class="ac-field">
+            <canvas id="ac-after" width="520" height="520" aria-hidden="true"></canvas>
+            <figcaption><span>After</span><strong id="ac-after-count">100</strong></figcaption>
+          </figure>
+        </div>
+        <div class="ac-key"><i aria-hidden="true"></i>One orange dot represents one unit of relative infectivity.</div>
+      </div>
+      <div class="ac-console">
+        <div class="ac-controls">
+          <div class="ac-label">
+            <label for="ac-pct">Assumed reduction</label>
+            <strong id="ac-value">90%</strong>
+          </div>
+          <input type="range" id="ac-pct" min="0" max="99.9" step="0.1" value="90" aria-describedby="ac-disclaimer">
+          <div class="ac-presets" role="group" aria-label="Example reductions">
+            <button type="button" data-pct="0" aria-pressed="false">0%</button>
+            <button type="button" data-pct="50" aria-pressed="false">50%</button>
+            <button type="button" data-pct="90" aria-pressed="true">90%</button>
+            <button type="button" data-pct="99" aria-pressed="false">99%</button>
+            <button type="button" data-pct="99.9" aria-pressed="false">99.9%</button>
+          </div>
+        </div>
+        <div class="ac-readout" role="status" aria-live="polite" aria-atomic="true">
+          <div>
+            <p>Infectivity remaining</p>
+            <strong id="ac-left">10%</strong>
+          </div>
+          <div>
+            <p>Log reduction</p>
+            <strong id="ac-log">1.00</strong>
+          </div>
+          <p class="ac-sentence" id="ac-result">100 of 1,000 units would remain.</p>
+        </div>
+      </div>
+      <div class="ac-foot">
+        <p id="ac-disclaimer">These examples do not measure or predict AeroCore’s performance. Laboratory testing is still needed.</p>
+        <details>
+          <summary>How it works</summary>
+          <div class="ac-explain">
+            <p>The scale starts at 1,000 so you can compare percentages. Each dot represents a relative amount of infectivity. The dots do not count individual viruses or show where they travel.</p>
+            <p>The remaining amount equals 1,000 × (1 − reduction ÷ 100). Log reduction is log<sub>10</sub>(1,000 ÷ remaining amount), rounded to two decimal places.</p>
+            <p>For example, a 90% reduction leaves 100 units, while 99% leaves 10. Each additional log means ten times less remains. The animation simply compares the two values. Its speed has no relationship to treatment time.</p>
+          </div>
+        </details>
+      </div>
+      <noscript><p>Enable JavaScript to use the slider. The static example assumes a 90% reduction.</p></noscript>
+    </div>
+  </div>
+</section>
 
 <section class="section alt">
 
@@ -252,6 +596,167 @@ alt="AeroCore">
 
 </footer>
 
+<script>
+(() => {
+  'use strict';
+  const root = document.getElementById('simulation');
+  const get = id => root.querySelector('#ac-' + id);
+  const slider = get('pct');
+  const buttons = Array.from(root.querySelectorAll('[data-pct]'));
+  const play = get('animate');
+  const motion = window.matchMedia('(prefers-reduced-motion: reduce)');
+  const baseline = 1000;
+  const number = n => n.toLocaleString('en-US');
+  const frameSize = 520;
+  const center = frameSize / 2;
+  const tau = Math.PI * 2;
+
+  // One stable set of 1,000 marks on both sides, arranged in a sunflower spiral.
+  // A deterministic shuffle distributes the remaining marks throughout the circle.
+  const points = Array.from({length:baseline}, (_, i) => {
+    const theta = i * Math.PI * (3 - Math.sqrt(5));
+    const radius = 215 * Math.sqrt(i / baseline);
+    return {x:center + radius * Math.cos(theta), y:center + radius * Math.sin(theta)};
+  });
+  let seed = 16;
+  for (let i = baseline - 1; i > 1; --i) {
+    seed = (seed * 16807) % 2147483647;
+    const k = 1 + seed % i;
+    [points[k], points[i]] = [points[i], points[k]];
+  }
+
+  const createLayer = () => {
+    const c = document.createElement('canvas');
+    c.height = c.width = frameSize;
+    return c.getContext('2d');
+  };
+  function circle(ctx,x,y,r) {
+    ctx.moveTo(x+r,y);
+    ctx.arc(x,y,r,0,tau);
+  }
+  function dial() {
+    const ctx = createLayer();
+    const grad = ctx.createRadialGradient(center,center,0,center,center,241);
+    grad.addColorStop(0,'#10263b');
+    grad.addColorStop(.92,'#0a192a');
+    grad.addColorStop(1,'#172f46');
+    ctx.fillStyle = grad;
+    ctx.beginPath(); circle(ctx,center,center,235);ctx.fill();
+    ctx.strokeStyle = '#5984a9';ctx.lineWidth = 1.5;ctx.stroke();
+    ctx.strokeStyle = '#2a4e6d';ctx.lineWidth = 2;
+    ctx.beginPath();circle(ctx,center,center,223);ctx.stroke();
+    ctx.save();ctx.translate(center,center);
+    for (let i=0; i<120; ++i) {
+      ctx.strokeStyle = i%10===0 ? '#81bfde' : '#4b6b86';
+      ctx.lineWidth = i%10===0 ? 3 : 1.3;
+      ctx.beginPath();ctx.moveTo(0,-241);ctx.lineTo(0, i%10===0 ? -255 : -247);ctx.stroke();
+      ctx.rotate(tau / 120);
+    }
+    ctx.restore();
+    ctx.fillStyle = '#284158';ctx.beginPath();
+    for(const p of points) circle(ctx,p.x,p.y,3.0);
+    ctx.fill();
+    return ctx.canvas;
+  }
+  const base = dial();
+  const before = get('before').getContext('2d');
+  const after = get('after').getContext('2d');
+  function draw(ctx,remaining) {
+    ctx.clearRect(0,0,frameSize,frameSize);
+    ctx.drawImage(base,0,0);
+    ctx.save();
+    const r = remaining <= 10 ? 7.3 : 5.55;
+    ctx.beginPath();
+    for(let i=0; i<remaining; i++) circle(ctx, points[i].x, points[i].y, r);
+    ctx.fillStyle='#ffb561';ctx.shadowColor='#ff701e';
+    ctx.shadowBlur = remaining < 200 ? 10 : 6;
+    ctx.fill();ctx.restore();
+  }
+  draw(before,baseline);
+  // These curves provide visual context only. They do not model airflow or UV dose.
+  const streams = get('streams');
+  for (let n=0; n<18; ++n) {
+    const line = document.createElementNS('http://www.w3.org/2000/svg','path');
+    const y = n * 7.2;
+    line.setAttribute('d','M-20 '+(40+y*1.25)+' C170 '+(155+y)+',235 '+(0.6*y)+',475 '+(100+y*.48)+' S760 '+(188-y)+',920 '+(94+y*.7)+' S1050 '+(224-y)+',1160 '+(108+y*.9));
+    streams.appendChild(line);
+  }
+
+  let frame = 0, pendingPaint = 0;
+  const residual = () => baseline - Math.round(Number(slider.value)*10);
+  // Many input events may arrive before a single browser paint.
+  function showRemaining(amount, defer) {
+    cancelAnimationFrame(pendingPaint);
+    if (defer) pendingPaint = requestAnimationFrame(() => draw(after,amount));
+    else draw(after,amount);
+    get('after-count').textContent = number(amount);
+  }
+  function update(event) {
+    cancelAnimationFrame(frame);frame=0;
+    const assumed = Number(slider.value);
+    const remain = residual();
+    const pct = assumed + '%';
+    get('value').textContent = pct;
+    slider.style.setProperty('--fill', (100*assumed/Number(slider.max)) + '%');
+    slider.setAttribute('aria-valuetext',pct + ' assumed reduction');
+    buttons.forEach(b => b.setAttribute('aria-pressed',String(Number(b.dataset.pct) === assumed)));
+    get('left').textContent = (remain/10) + '%';
+    get('log').textContent = Math.log10(baseline / remain).toFixed(2);
+    get('result').textContent = number(remain) + ' of 1,000 units would remain.';
+    showRemaining(remain, event && event.type === "input");
+    play.hidden = motion.matches || assumed === 0;
+    play.querySelector('span').textContent = 'Play animation';
+  }
+  function animate() {
+    if(frame) {
+      update();
+      return;
+    }
+    const target = residual();
+    if(motion.matches || target === baseline) return;
+    cancelAnimationFrame(pendingPaint);
+    let start;
+    const ctx = createLayer();
+    draw(ctx,target);
+    // A wipe reveals the example end state. No exposure or time scale is implied.
+    const removed = points.slice(target).map(p => p.x).sort((a,b)=>a-b);
+    let hidden = 0;
+    play.querySelector('span').textContent = 'Skip animation';
+    function step(now) {
+      if (start === undefined) start = now;
+      const t = Math.min(1,Math.max(0,(now-start)/2350));
+      if(t>=1) {
+        update();
+        play.querySelector('span').textContent = 'Replay';
+        return;
+      }
+      const x = frameSize * (.5 - .5 * Math.cos(Math.PI*t));
+      while(hidden < removed.length && removed[hidden]<x) hidden++;
+      after.drawImage(before.canvas,0,0);
+      after.save();after.beginPath();after.rect(0,0,x,frameSize);after.clip();
+      after.drawImage(ctx.canvas,0,0);after.restore();
+      after.save();after.beginPath();circle(after,center,center,221);after.clip();
+      const wash = after.createLinearGradient(x-88,0,x+6,0);
+      wash.addColorStop(0,'rgba(28,164,255,0)');wash.addColorStop(.92,'rgba(55,198,255,.54)');wash.addColorStop(1,'#bbfbff');
+      after.fillStyle=wash;after.fillRect(x-88,0,94,frameSize);after.restore();
+      get('after-count').textContent = number(baseline-hidden);
+      frame = requestAnimationFrame(step);
+    }
+    frame = requestAnimationFrame(step);
+  }
+  slider.addEventListener('input',update);
+  buttons.forEach(btn => btn.addEventListener('click',() => {
+    slider.value = btn.dataset.pct;
+    update();
+  }));
+  play.addEventListener('click',animate);
+  if (motion.addEventListener) motion.addEventListener('change', update);
+  else motion.addListener(update);
+  window.addEventListener('beforeprint',update);
+  document.addEventListener('visibilitychange',()=>{ if(document.hidden && frame) update(); });
+  update();
+})();
+</script>
 </body>
 
 </html>
